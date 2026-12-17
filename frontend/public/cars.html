@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TanaCarRental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cars.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero">
+        <img src="../images/logo/logo (2).png" alt="logo" class="brand-logo">
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link active">Our Cars</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <div class="page-intro-text">
+          <h1>Explore Our Cars</h1>
+          <p>Find the perfect vehicle for your next journey. Choose from our collection of reliable and comfortable cars.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-section">
+      <div class="container">
+        <form id="fleet-filter-form" class="filter-form">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input id="filter-search" type="search" placeholder="Search by car name or brand..." class="search-input">
+            </div>
+            <button type="submit" class="btn btn-primary btn-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Search</span>
+            </button>
+          </div>
+
+          <div class="filter-box">
+            <div class="filter-grid">
+
+              <div class="filter-group">
+                <label for="filter-category">Category</label>
+                <select id="filter-category" class="filter-select">
+                  <option value="all">All Categories</option>
+                  <option value="Sedan">Sedan</option>
+                  <option value="SUV">SUV</option>
+                  <option value="Luxury">Luxury</option>
+                  <option value="Hatchback">Hatchback</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-transmission">Transmission</label>
+                <select id="filter-transmission" class="filter-select">
+                  <option value="all">All</option>
+                  <option value="Automatic">Automatic</option>
+                  <option value="Manual">Manual</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-fuel">Fuel Type</label>
+                <select id="filter-fuel" class="filter-select">
+                  <option value="all">All</option>
+                  <option value="Petrol">Petrol</option>
+                  <option value="Diesel">Diesel</option>
+                  <option value="Hybrid">Hybrid</option>
+                  <option value="Electric">Electric</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-min-price">Price Range (ETB/day)</label>
+                <div class="price-inputs">
+                  <input id="filter-min-price" type="number" min="0" placeholder="Min" class="filter-input">
+                  <input id="filter-max-price" type="number" min="0" placeholder="Max" class="filter-input">
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <label for="filter-availability">Availability</label>
+                <select id="filter-availability" class="filter-select">
+                  <option value="all">All</option>
+                  <option value="Available">Available</option>
+                  <option value="Unavailable">Unavailable</option>
+                </select>
+              </div>
+
+              <div class="filter-actions">
+                <button type="submit" class="btn btn-dark btn-apply">Apply Filters</button>
+                <button id="reset-filters-btn" type="button" class="btn btn-reset">Reset</button>
+              </div>
+
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <section class="section cars-section">
+      <div class="container">
+
+        <div class="listings-header">
+          <div>
+            <h2>Available Cars</h2>
+            <p id="results-count" class="results-count">Showing 6 vehicles</p>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="sort-select">Sort by:</label>
+            <select id="sort-select" class="sort-select">
+              <option value="default">Default</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="newest">Newest First</option>
+            </select>
+          </div>
+        </div>
+        <div id="cars-grid" class="cars-grid"></div>
+        <div id="empty-filter-state" class="empty-state hidden">
+          <i class="fa-solid fa-car empty-icon"></i>
+          <h3>No vehicles match your filters</h3>
+          <p>Try adjusting your price range, transmission, or fuel type to see more cars.</p>
+          <button id="empty-reset-btn" type="button" class="btn btn-primary">Reset All Filters</button>
+        </div>
+
+<nav id="pagination-wrap" class="pagination-wrap">
+  <div class="pagination-buttons">
+    <button id="prev-page-btn" type="button" class="page-btn">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span>Previous</span>
+    </button>
+    <div id="page-numbers" class="page-numbers"></div>
+    <button id="next-page-btn" type="button" class="page-btn">
+      <span>Next</span>
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+  <p id="page-info" class="page-info">Page 1 of 2</p>
+</nav>
+
+      </div>
+    </section>
+
+  </main>
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-company">
+          <a href="index.html" class="footer-brand">
+            <span class="footer-logo">
+              <i class="fa-solid fa-car-side"></i>
+            </span>
+            <span>TanaCarRental</span>
+          </a>
+          <p class="footer-desc">
+            Reliable commercial car rentals with transparent daily pricing, well-maintained vehicles, and dedicated customer care.
+          </p>
+          <div class="social-links">
+            <a href="#contact">Facebook</a>
+            <a href="#contact">Instagram</a>
+            <a href="#contact">Telegram</a>
+            <a href="#contact">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cars.html">Our Cars</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact Information</h3>
+          <ul>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+251972058707</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>polycarrental@gmail.com</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Bahir Dar Airport &amp; Poly, Bahir Dar</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PolyCarRental. All rights reserved.</p>
+        <p>Commercial Car Rental Management System</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/cars.js"></script>
+</body>
+</html>

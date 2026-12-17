@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TanaCarRental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero">
+        <img src="../images/logo/logo (2).png" alt="logo" class="brand-logo">
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link">Our Cars</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="signup.html" class="btn btn-primary">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-image-side">
+      <img
+        src="../images/cars/form-page-image.jpg"
+        alt="Modern white SUV rental vehicle"
+        class="auth-image"
+      >
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-box">
+        <h1>Sign in to your account</h1>
+        <p class="auth-subtitle">Enter your verified credentials to access your PolyCarRental portal.</p>
+        <div id="pending-booking-notice" class="alert-box alert-info hidden">
+          <i class="fa-solid fa-car"></i>
+          <p id="pending-booking-text">Sign in to return to your booking. Your selected car, pickup location, and dates are saved.</p>
+        </div>
+
+        <div id="login-error-alert" class="alert-box alert-error hidden">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <p id="login-error-message">Please enter a valid email address and password.</p>
+        </div>
+
+        <div id="login-success-alert" class="alert-box alert-success hidden">
+          <i class="fa-solid fa-circle-check"></i>
+          <p id="login-success-message">Signed in successfully. Redirecting...</p>
+        </div>
+
+        <form id="login-form" class="auth-form" novalidate>
+
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="name@company.com" class="form-control auth-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="login-password">Password</label>
+              <button id="forgot-password-trigger" type="button" class="forgot-link">Forgot password?</button>
+            </div>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" class="form-control auth-input password-input">
+              <button id="toggle-password-visibility" type="button" class="toggle-password-btn">
+                <i id="password-visibility-icon" class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="forgot-password-panel" class="forgot-panel hidden">
+            <div class="forgot-header">
+              <div>
+                <h2>Reset Your Password</h2>
+                <p class="forgot-desc">Enter your registered email address to receive password recovery instructions.</p>
+              </div>
+              <button id="close-forgot-panel" type="button" class="close-panel-btn">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <div class="forgot-row">
+              <input id="recovery-email" type="email" placeholder="Enter your registered email" class="recovery-input">
+              <button id="send-recovery-btn" type="button" class="btn btn-dark">Send Reset Link</button>
+            </div>
+            <p id="recovery-feedback" class="recovery-feedback hidden"></p>
+          </div>
+
+          <button id="login-submit-btn" type="submit" class="btn btn-primary btn-submit">
+            <i id="login-spinner" class="fa-solid fa-spinner fa-spin hidden"></i>
+            <span id="login-btn-label">Sign In</span>
+          </button>
+
+        </form>
+
+        <p class="auth-switch-text">
+          Don't have an account?
+          <a href="signup.html" class="auth-switch-link">Register now</a>
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-company">
+          <a href="index.html" class="footer-brand">
+            <span class="footer-logo">
+              <i class="fa-solid fa-car-side"></i>
+            </span>
+            <span>TanaCarRental</span>
+          </a>
+          <p class="footer-desc">
+            Reliable commercial car rentals with transparent daily pricing, well-maintained vehicles, and dedicated customer care.
+          </p>
+          <div class="social-links">
+            <a href="#contact">Facebook</a>
+            <a href="#contact">Instagram</a>
+            <a href="#contact">Telegram</a>
+            <a href="#contact">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cars.html">Our Cars</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact Information</h3>
+          <ul>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+251972058707</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>polycarrental@gmail.com</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Bahir Dar,Ethiopia</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PolyCarRental. All rights reserved.</p>
+        <p>Commercial Car Rental Management System</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/login.js"></script>
+</body>
+</html>

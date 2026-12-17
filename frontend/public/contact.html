@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — TanaCarRental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+   <link rel="stylesheet" href="../css/contact.css">
+  <link rel="stylesheet" href="../css/style.css">
+ 
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html">
+        <img src="../images/logo/logo (2).png" alt="TanaCarRental logo" class="brand-logo">
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link">Our Cars</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-text">
+          <h1>Get in Touch</h1>
+          <p>Have questions about renting a car? Our team is ready to help you with bookings, rental information, and any assistance you need.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-form-card">
+            <h2>Send Us a Message</h2>
+            <p class="contact-subtitle">Fill out the form below and our team will respond as soon as possible.</p>
+            <div id="contact-error-alert" class="alert alert-error hidden">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <p id="contact-error-text">Please complete all required fields.</p>
+            </div>
+
+            <div id="contact-success-alert" class="alert alert-success hidden">
+              <i class="fa-solid fa-circle-check"></i>
+              <p>Thank you! Your message has been sent and our team will get back to you shortly.</p>
+            </div>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="contact-fullname">Full Name <span class="required-mark">*</span></label>
+                  <input id="contact-fullname" name="fullName" type="text" required placeholder="Enter your full name" class="contact-input">
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email">Email Address <span class="required-mark">*</span></label>
+                  <input id="contact-email" name="email" type="email" required placeholder="name@example.com" class="contact-input">
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-subject">Subject <span class="required-mark">*</span></label>
+                <select id="contact-subject" name="subject" required class="contact-input">
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Car Rental Information">Car Rental Information</option>
+                  <option value="Booking Support">Booking Support</option>
+                  <option value="Payment Questions">Payment Questions</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message">Message <span class="required-mark">*</span></label>
+                <textarea id="contact-message" name="message" rows="5" required placeholder="Write your message or rental inquiry here..." class="contact-input contact-textarea"></textarea>
+              </div>
+
+              <div class="form-submit-wrap">
+                <button type="submit" class="btn btn-primary btn-lg contact-submit-btn">Send Message</button>
+              </div>
+            </form>
+          </div>
+          <aside class="contact-info-card">
+            <div class="contact-info-header">
+              <h2>Contact Information</h2>
+              <p class="contact-subtitle">Reach out to us directly using the details below.</p>
+            </div>
+
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="contact-info-text">
+                  <span class="info-label">Phone Number</span>
+                  <a href="tel:+251972058707" class="info-value info-link">+251 972 058 707</a>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="contact-info-text">
+                  <span class="info-label">Email Address</span>
+                  <a href="mailto:tanacarrental@gmail.com" class="info-value info-email">tanacarrental@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="contact-info-text">
+                  <span class="info-label">Office Location</span>
+                  <p class="info-value">Bahir Dar, Ethiopia</p>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="contact-info-text">
+                  <span class="info-label">Working Hours</span>
+                  <p class="info-hours">Monday to Saturday, 8:00 AM to 6:00 PM</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-social-box">
+              <span class="info-label">Follow Us</span>
+              <div class="contact-social-links">
+                <a href="#footer-contact" class="social-pill">
+                  <i class="fa-brands fa-facebook-f"></i>
+                  <span>Facebook</span>
+                </a>
+                <a href="#footer-contact" class="social-pill">
+                  <i class="fa-brands fa-instagram"></i>
+                  <span>Instagram</span>
+                </a>
+                <a href="#footer-contact" class="social-pill">
+                  <i class="fa-brands fa-telegram"></i>
+                  <span>Telegram</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container faq-container">
+        <div class="section-header faq-header">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div id="faq-accordion" class="faq-list">
+          <div class="faq-item active">
+            <button type="button" class="faq-trigger">
+              <span>How can I book a car?</span>
+              <i class="fa-solid fa-chevron-up faq-icon"></i>
+            </button>
+            <div class="faq-panel">
+              <p>Visit our Our Cars page, choose the vehicle that fits your trip, select your pickup dates in Bahir Dar, and complete your reservation online.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>What documents are required to rent a car?</span>
+              <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-panel hidden">
+              <p>You will need a valid driver's license and a national ID or passport at the time of vehicle pickup.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Can I cancel my reservation?</span>
+              <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-panel hidden">
+              <p>Yes. You can cancel or adjust your booking from your account or by contacting our support team before your scheduled pickup time.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>How can I contact customer support?</span>
+              <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-panel hidden">
+              <p>You can call us at +251 972 058 707, email tanacarrental@gmail.com, or send us a message using the contact form above.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer id="footer-contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-company">
+          <a href="index.html" class="footer-brand">
+            <span class="footer-logo">
+              <i class="fa-solid fa-car-side"></i>
+            </span>
+            <span>TanaCarRental</span>
+          </a>
+          <p class="footer-desc">
+            Reliable commercial car rentals with transparent daily pricing, well-maintained vehicles, and dedicated customer care.
+          </p>
+          <div class="social-links">
+            <a href="#footer-contact">Facebook</a>
+            <a href="#footer-contact">Instagram</a>
+            <a href="#footer-contact">Telegram</a>
+            <a href="#footer-contact">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cars.html">Our Cars</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#top">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact Information</h3>
+          <ul>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+251 972 058 707</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>TanaCarRental@gmail.com</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Bahir Dar, Ethiopia</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 TanaCarRental. All rights reserved.</p>
+        <p>Commercial Car Rental Management System</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/contact.js"></script>
+</body>
+</html>

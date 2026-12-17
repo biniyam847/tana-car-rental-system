@@ -1,0 +1,377 @@
+/* Page Introduction */
+.page-intro {
+  background-color: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 44px 0;
+}
+
+.page-intro-text {
+  max-width: 670px;
+}
+
+.page-intro-text h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.page-intro-text p {
+  font-size: 18px;
+  color: #627188;
+  margin-top: 10px;
+}
+
+/* Search & Filter Section */
+.filter-section {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 24px 0;
+}
+
+.filter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.search-row {
+  display: flex;
+  gap: 12px;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: #627188;
+  font-size: 16px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 11px 16px 11px 42px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #1E293B;
+  font-size: 15px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #2563EB;
+}
+
+.btn-search {
+  padding: 11px 24px;
+}
+
+.filter-box {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #0F172A;
+}
+
+.filter-select,
+.filter-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #1E293B;
+  font-size: 13px;
+}
+
+.filter-select:focus,
+.filter-input:focus {
+  outline: none;
+  border-color: #2563EB;
+}
+
+.price-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-dark {
+  background-color: #0F172A;
+  color: #FFFFFF;
+}
+
+.btn-dark:hover {
+  background-color: #2563EB;
+}
+
+.btn-apply {
+  flex: 1;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.btn-reset {
+  background-color: transparent;
+  color: #627188;
+  padding: 9px 10px;
+  font-size: 13px;
+}
+
+.btn-reset:hover {
+  color: #0F172A;
+}
+
+/* Cars Listings Section */
+.cars-section {
+  padding: 56px 0;
+}
+
+.listings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.listings-header h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.results-count {
+  font-size: 13px;
+  color: #627188;
+  margin-top: 4px;
+}
+
+.sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sort-wrap label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #627188;
+}
+
+.sort-select {
+  padding: 8px 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sort-select:focus {
+  outline: none;
+  border-color: #2563EB;
+}
+
+/* 3-Column Grid & Extras for Cars Page */
+.cars-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.car-image-box {
+  height: 230px;
+}
+
+.badge-unavailable {
+  background-color: #FFFFFF;
+  color: #627188;
+  border-color: #CBD5E1;
+}
+
+.car-body {
+  padding: 20px;
+  gap: 16px;
+}
+
+.car-category {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563EB;
+}
+
+.car-info h3 {
+  margin-top: 4px;
+}
+
+.car-footer {
+  padding-top: 16px;
+  align-items: center;
+}
+
+.price-value strong {
+  font-size: 18px;
+}
+
+/* Empty Filter State */
+.empty-state {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 40px 24px;
+  text-align: center;
+  margin-top: 24px;
+}
+
+.empty-icon {
+  font-size: 36px;
+  color: #627188;
+}
+
+.empty-state h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0F172A;
+  margin-top: 12px;
+}
+
+.empty-state p {
+  font-size: 15px;
+  color: #627188;
+  margin-top: 6px;
+  margin-bottom: 20px;
+}
+
+/* Pagination */
+
+.pagination-wrap {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.page-btn:hover {
+  background-color: #F8FAFC;
+}
+
+.page-disabled {
+  color: #627188;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.page-num {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.page-num:hover {
+  background-color: #F8FAFC;
+}
+
+.page-num.active {
+  background-color: #2563EB;
+  color: #FFFFFF;
+  border-color: #2563EB;
+}
+
+.page-info {
+  font-size: 13px;
+  color: #627188;
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+  .filter-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .page-intro-text h1 {
+    font-size: 28px;
+  }
+
+  .search-row {
+    flex-direction: column;
+  }
+
+  .filter-grid,
+  .cars-grid {
+    grid-template-columns: 1fr;
+  }
+}

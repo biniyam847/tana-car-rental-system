@@ -1,0 +1,284 @@
+/* 50/50 Split Layout */
+.auth-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 580px;
+}
+
+.auth-image-side {
+  background: #0F172A;
+  overflow: hidden;
+}
+
+.auth-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-box h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.auth-subtitle {
+  font-size: 15px;
+  color: #627188;
+  margin-top: 8px;
+}
+
+/* Alerts */
+.alert-box {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.alert-box i {
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+.alert-info {
+  background: #DBE1FF;
+  color: #00174B;
+}
+
+.alert-error {
+  background: #F8FAFC;
+  border-color: #DC2626;
+  color: #DC2626;
+}
+
+.alert-success {
+  background: #DCFCE7;
+  color: #14532D;
+}
+
+/* Form */
+.auth-form {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-form .form-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.forgot-link {
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2563EB;
+  cursor: pointer;
+}
+
+.forgot-link:hover {
+  color: #0F172A;
+}
+
+.auth-input {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: #F1F5F9;
+  border-color: #E2E8F0;
+}
+
+.auth-input:focus {
+  background: #FFFFFF;
+}
+
+.password-input {
+  padding-right: 42px;
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #627188;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.toggle-password-btn:hover {
+  color: #0F172A;
+}
+
+/* Forgot Password Panel */
+.forgot-panel {
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  background: #F8FAFC;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.forgot-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.forgot-header h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.forgot-desc {
+  font-size: 12px;
+  color: #627188;
+  margin-top: 2px;
+}
+
+.close-panel-btn {
+  border: none;
+  background: transparent;
+  color: #627188;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.close-panel-btn:hover {
+  color: #0F172A;
+}
+
+.forgot-row {
+  display: flex;
+  gap: 10px;
+}
+
+.recovery-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 14px;
+}
+
+.recovery-input:focus {
+  outline: none;
+  border-color: #2563EB;
+}
+
+.btn-dark {
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 13px;
+  padding: 8px 14px;
+}
+
+.btn-dark:hover {
+  background: #2563EB;
+}
+
+.recovery-feedback {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.recovery-success {
+  color: #16A34A;
+}
+
+.recovery-error {
+  color: #DC2626;
+}
+
+.btn-submit {
+  width: 100%;
+  margin-top: 4px;
+  padding: 14px 24px;
+}
+
+.btn-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.auth-switch-text {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 15px;
+  color: #627188;
+}
+
+.auth-switch-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2563EB;
+  margin-left: 4px;
+}
+
+.auth-switch-link:hover {
+  color: #0F172A;
+}
+
+.hidden,
+.alert-box.hidden,
+.forgot-panel.hidden {
+  display: none;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .auth-main {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-image-side {
+    display: none;
+  }
+
+  .auth-box h1 {
+    font-size: 28px;
+  }
+
+  .forgot-row {
+    flex-direction: column;
+  }
+}

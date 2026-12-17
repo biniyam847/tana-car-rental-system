@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TanaCarRental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/signup.css">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-inner">
+            <a href="#hero">
+        <img src="../images/logo/logo (2).png" alt="logo" class="brand-logo">
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link">Our Cars</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-primary">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="signup-main">
+
+    <div class="signup-image-side">
+      <img
+        src="../images/cars/form-page-image.jpg"
+        alt="Sleek white modern SUV parked outside a contemporary car rental hub"
+        class="signup-image"
+      >
+    </div>
+
+    <div class="signup-form-side">
+      <div class="signup-box">
+        <h1>Create Your Account</h1>
+        <p class="signup-subtitle">Register today and make your next journey easier.</p>
+
+        <div id="pending-booking-notice" class="alert-box alert-info hidden">
+          <i class="fa-solid fa-car"></i>
+          <p id="pending-booking-text">Create an account to return to your booking. Your selected car, pickup location, and dates are saved.</p>
+        </div>
+        <div id="register-error-alert" class="alert-box alert-error hidden">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <p id="register-error-message">Please complete all required fields.</p>
+        </div>
+        <div id="register-success-alert" class="alert-box alert-success hidden">
+          <i class="fa-solid fa-circle-check"></i>
+          <p id="register-success-message">Account created successfully! Redirecting...</p>
+        </div>
+
+        <form id="register-form" class="signup-form" novalidate>
+
+          <div class="form-group">
+            <label for="reg-fullname">Full Name</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input id="reg-fullname" name="fullName" type="text" autocomplete="name" required placeholder="Enter your full name" class="form-control signup-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input id="reg-email" name="email" type="email" autocomplete="email" required placeholder="Enter your email address" class="form-control signup-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-phone">Phone Number</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-phone input-icon"></i>
+              <input id="reg-phone" name="phone" type="tel" autocomplete="tel" required placeholder="Enter your phone number" class="form-control signup-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input id="reg-password" name="password" type="password" autocomplete="new-password" required placeholder="Create a password" class="form-control signup-input password-input">
+              <button id="toggle-reg-password" type="button" class="toggle-password-btn">
+                <i id="reg-password-icon" class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-confirm-password">Confirm Password</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input id="reg-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required placeholder="Confirm your password" class="form-control signup-input password-input">
+              <button id="toggle-confirm-password" type="button" class="toggle-password-btn">
+                <i id="confirm-password-icon" class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button id="register-submit-btn" type="submit" class="btn btn-primary btn-submit">
+            <i id="register-spinner" class="fa-solid fa-spinner fa-spin hidden"></i>
+            <span id="register-btn-label">Create Account</span>
+          </button>
+
+        </form>
+
+        <p class="signin-text">
+          Already have an account?
+          <a href="login.html" class="signin-link">Sign in</a>
+        </p>
+      </div>
+    </div>
+
+  </main>
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-company">
+          <a href="index.html" class="footer-brand">
+            <span class="footer-logo">
+              <i class="fa-solid fa-car-side"></i>
+            </span>
+            <span>TanaCarRental</span>
+          </a>
+          <p class="footer-desc">
+            Reliable commercial car rentals with transparent daily pricing, well-maintained vehicles, and dedicated customer care.
+          </p>
+          <div class="social-links">
+            <a href="#contact">Facebook</a>
+            <a href="#contact">Instagram</a>
+            <a href="#contact">Telegram</a>
+            <a href="#contact">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cars.html">Our Cars</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact Information</h3>
+          <ul>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+251972058707</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>polycarrental@gmail.com</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Bahir Dar,Ethiopia</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PolyCarRental. All rights reserved.</p>
+        <p>Commercial Car Rental Management System</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/signup.js"></script>
+</body>
+</html>

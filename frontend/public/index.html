@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TanaCarRental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero">
+        <img src="../images/logo/logo (2).png" alt="logo" class="brand-logo">
+      </a>
+      
+
+      <nav class="main-nav">
+        <a href="#top" class="nav-link active">Home</a>
+        <a href="cars.html" class="nav-link">Our Cars</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+<div class="header-actions">
+  <a href="login.html" class="btn btn-ghost">Login</a>
+  <a href="signup.html" class="btn btn-primary">Sign Up</a>
+</div>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="hero" class="hero">
+      <img
+        src="../images/hero/hero-image.png"
+        alt="home page image"
+        class="hero-bg"
+      >
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1>Find Your Perfect Ride</h1>
+          <p>Discover reliable, comfortable, and affordable vehicles for every journey. Choose your car and book your next adventure with ease.</p>
+          <div class="hero-buttons">
+            <a href="../public/cars.html" class="btn btn-primary btn-lg">Explore Our Cars</a>
+            <a href="#how-it-works" class="btn btn-white btn-lg">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured-cars" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Featured Cars</h2>
+          <p>Explore our selection of popular vehicles, carefully chosen to make every journey comfortable.</p>
+          <p id="filter-status" class="filter-status hidden"></p>
+        </div>
+
+<div id="featured-cars-grid" class="cars-grid"></div>
+
+<div class="center-button-wrap">
+  <a href="cars.html" class="btn btn-outline btn-lg">
+    <span>View All Cars</span>
+    <i class="fa-solid fa-arrow-right"></i>
+  </a>
+</div>
+      </div>
+    </section>
+
+    <section id="why-choose-us" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Choose Us?</h2>
+          <p>Built for business travelers and families who expect dependable vehicles, clear rates, and responsive service at every pickup.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-solid fa-money-bill-wave"></i>
+            </div>
+            <h3>Affordable Pricing</h3>
+            <p>Transparent and competitive rental prices.</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>Well-Maintained Vehicles</h3>
+            <p>Reliable and comfortable vehicles.</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <h3>Easy Online Booking</h3>
+            <p>Book your preferred car with a simple process.</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <h3>Customer Support</h3>
+            <p>Friendly assistance whenever you need it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Rent a Car in Three Simple Steps</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item step-active">
+            <div class="step-label">
+              <i class="fa-solid fa-car step-icon-blue"></i>
+              <span class="step-number step-number-blue">Step 1</span>
+            </div>
+            <h3>Choose Your Car</h3>
+            <p>Browse our vehicles and select the one that suits your needs.</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">
+              <i class="fa-solid fa-pen-to-square"></i>
+              <span class="step-number">Step 2</span>
+            </div>
+            <h3>Make Your Booking</h3>
+            <p>Select your rental dates and submit your booking.</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-label">
+              <i class="fa-solid fa-key"></i>
+              <span class="step-number">Step 3</span>
+            </div>
+            <h3>Enjoy Your Journey</h3>
+            <p>Pick up your vehicle and enjoy your trip.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cta-section">
+      <div class="container cta-inner">
+        <div class="cta-text">
+          <h2>Ready for Your Next Journey?</h2>
+          <p>Find the right vehicle for your next trip and enjoy a simple, comfortable rental experience.</p>
+        </div>
+        <div class="cta-action">
+          <a href="../public/cars.html" class="btn btn-primary btn-lg">
+            <span>Browse Our Cars</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-company">
+          <a href="#top" class="footer-brand">
+            <span class="footer-logo">
+              <i class="fa-solid fa-car-side"></i>
+            </span>
+            <span>TanaCarRental</span>
+          </a>
+          <p class="footer-desc">
+            Reliable commercial car rentals with transparent daily pricing, well-maintained vehicles, and dedicated customer care.
+          </p>
+          <div class="social-links">
+            <a href="#contact">Facebook</a>
+            <a href="#contact">Instagram</a>
+            <a href="#contact">Telegram</a>
+            <a href="#contact">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="cars.html">Our Cars</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact Information</h3>
+          <ul>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+251972058707</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>TanaCarRental@gmail.com</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Bahir Dar,Ethiopia</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PolyCarRental. All rights reserved.</p>
+        <p>Commercial Car Rental Management System</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/cars.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</body>
+</html>
