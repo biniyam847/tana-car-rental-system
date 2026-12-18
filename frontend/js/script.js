@@ -10,6 +10,49 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  if (mobileMenuToggle && mobileNav) {
+    mobileMenuToggle.addEventListener('click', function () {
+      mobileNav.classList.toggle('open');
+
+      const icon = mobileMenuToggle.querySelector('i');
+      if (icon) {
+        if (mobileNav.classList.contains('open')) {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-xmark');
+        } else {
+          icon.classList.remove('fa-xmark');
+          icon.classList.add('fa-bars');
+        }
+      }
+    });
+
+    const mobileLinks = mobileNav.querySelectorAll('a');
+    mobileLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileNav.classList.remove('open');
+        const icon = mobileMenuToggle.querySelector('i');
+        if (icon) {
+          icon.classList.remove('fa-xmark');
+          icon.classList.add('fa-bars');
+        }
+      });
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 768 && mobileNav.classList.contains('open')) {
+        mobileNav.classList.remove('open');
+        const icon = mobileMenuToggle.querySelector('i');
+        if (icon) {
+          icon.classList.remove('fa-xmark');
+          icon.classList.add('fa-bars');
+        }
+      }
+    });
+  }
+
   const featuredGrid = document.getElementById('featured-cars-grid');
   const allCars = typeof cars !== 'undefined' ? cars : [];
 

@@ -1,4 +1,3 @@
-/* Page Hero Banner */
 .page-hero {
   background: #F8FAFC;
   border-bottom: 1px solid #E2E8F0;
@@ -26,7 +25,6 @@
   color: #627188;
 }
 
-/* Main Contact Layout */
 .contact-grid {
   display: grid;
   grid-template-columns: 7fr 5fr;
@@ -66,7 +64,6 @@
   margin-top: 6px;
 }
 
-/* Alerts */
 .alert {
   margin-top: 20px;
   padding: 14px 16px;
@@ -99,7 +96,6 @@
   color: #16A34A;
 }
 
-/* Contact Form */
 .contact-form {
   margin-top: 24px;
   display: flex;
@@ -161,8 +157,6 @@
 .form-submit-wrap {
   padding-top: 4px;
 }
-
-/* Contact Info Panel */
 .contact-info-list {
   display: flex;
   flex-direction: column;
@@ -234,8 +228,6 @@
   font-size: 15px;
   color: #0F172A;
 }
-
-/* Social Media Pills */
 .contact-social-box {
   padding-top: 20px;
   border-top: 1px solid #E2E8F0;
@@ -272,8 +264,6 @@
   border-color: #2563EB;
   color: #2563EB;
 }
-
-/* FAQ Section */
 .faq-container {
   max-width: 896px;
 }
@@ -333,8 +323,6 @@
   line-height: 1.6;
   color: #627188;
 }
-
-/* Responsive */
 @media (max-width: 1024px) {
   .contact-grid {
     grid-template-columns: 1fr;

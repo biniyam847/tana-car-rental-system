@@ -1,4 +1,3 @@
-/* 50/50 Split Layout */
 .auth-main {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -41,7 +40,6 @@
   margin-top: 8px;
 }
 
-/* Alerts */
 .alert-box {
   margin-top: 20px;
   padding: 14px;
@@ -75,7 +73,6 @@
   color: #14532D;
 }
 
-/* Form */
 .auth-form {
   margin-top: 28px;
   display: flex;
@@ -143,7 +140,6 @@
   color: #0F172A;
 }
 
-/* Forgot Password Panel */
 .forgot-panel {
   border: 1px solid #E2E8F0;
   border-radius: 10px;
@@ -263,8 +259,6 @@
 .forgot-panel.hidden {
   display: none;
 }
-
-/* Mobile Responsive */
 @media (max-width: 768px) {
   .auth-main {
     grid-template-columns: 1fr;
