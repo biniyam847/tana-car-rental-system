@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Details — TanaCarRental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html">
+        <img src="../images/logo/logo (2).png" alt="logo" class="brand-logo">
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link active">Our Cars</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <nav class="mobile-nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link active">Our Cars</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="mobile-nav-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb-bar">
+      <div class="container">
+        <ul class="breadcrumb-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="breadcrumb-sep">/</li>
+          <li><a href="cars.html">Our Cars</a></li>
+          <li class="breadcrumb-sep">/</li>
+          <li id="breadcrumb-car-name" class="breadcrumb-current">Car Details</li>
+        </ul>
+      </div>
+    </div>
+    <section class="section">
+      <div class="container">
+        <div class="detail-grid">
+
+          <div class="detail-image-box">
+            <img id="detail-car-image" src="" alt="Selected vehicle" class="detail-image">
+          </div>
+
+          <div class="detail-summary">
+            <div class="detail-meta-row">
+              <span id="detail-car-category" class="detail-category">Sedan</span>
+              <span id="detail-car-badge" class="detail-badge badge-available">Available</span>
+            </div>
+
+            <div>
+              <h1 id="detail-car-name" class="detail-title">Loading Vehicle...</h1>
+              <div class="detail-price-row">
+                <strong id="detail-car-price">0 ETB</strong>
+                <span>/day</span>
+              </div>
+            </div>
+
+            <p id="detail-car-desc" class="detail-desc"></p>
+
+            <div class="detail-location-row">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Pickup at Poly (Free) &amp; Bahir Dar Airport (+500 ETB fee)</span>
+            </div>
+
+            <div class="detail-cta-wrap">
+              <a href="#booking-section" id="detail-book-btn" class="btn btn-primary btn-lg">
+                <span>Book Now</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container detail-stack">
+
+        <div>
+          <h2 class="detail-section-title">Vehicle Specifications</h2>
+          <div class="detail-specs-grid">
+            <div class="detail-spec-card">
+              <i class="fa-solid fa-gear"></i>
+              <span class="detail-spec-label">Transmission</span>
+              <strong id="spec-transmission" class="detail-spec-value">Automatic</strong>
+            </div>
+
+            <div class="detail-spec-card">
+              <i class="fa-solid fa-gas-pump"></i>
+              <span class="detail-spec-label">Fuel Type</span>
+              <strong id="spec-fuel" class="detail-spec-value">Petrol</strong>
+            </div>
+
+            <div class="detail-spec-card">
+              <i class="fa-solid fa-user"></i>
+              <span class="detail-spec-label">Seats</span>
+              <strong id="spec-seats" class="detail-spec-value">5 Seats</strong>
+            </div>
+
+            <div class="detail-spec-card">
+              <i class="fa-solid fa-calendar"></i>
+              <span class="detail-spec-label">Model Year</span>
+              <strong id="spec-year" class="detail-spec-value">2024</strong>
+            </div>
+
+            <div class="detail-spec-card">
+              <i class="fa-solid fa-gauge-high"></i>
+              <span class="detail-spec-label">Engine Capacity</span>
+              <strong id="spec-engine" class="detail-spec-value">1.8L</strong>
+            </div>
+
+            <div class="detail-spec-card">
+              <i class="fa-solid fa-snowflake"></i>
+              <span class="detail-spec-label">Air Conditioning</span>
+              <strong id="spec-climate" class="detail-spec-value">Yes</strong>
+            </div>
+          </div>
+        </div>
+
+     <div>
+          <h2 class="detail-section-title">Features</h2>
+          <ul id="detail-features-list" class="detail-features-list"></ul>
+        </div>
+
+      </div>
+    </section>
+    <section id="booking-section" class="section">
+      <div class="container">
+        <div class="quick-booking-card">
+          <div class="quick-booking-header">
+            <div>
+              <h2 id="booking-car-title" class="detail-section-title">Book This Vehicle</h2>
+              <p class="quick-booking-subtitle">
+                Poly branch pickup is free. Bahir Dar Airport pickup adds a 500 ETB delivery fee.
+              </p>
+            </div>
+            <div class="quick-booking-rate">
+              <span>Rental Rate:</span>
+              <strong id="booking-car-rate">0 ETB</strong>
+              <span>/day</span>
+            </div>
+          </div>
+
+          <form id="quick-booking-form" class="quick-booking-form">
+            <div class="form-group">
+              <label for="booking-pickup-location" class="field-label">Pickup Location</label>
+              <select id="booking-pickup-location" class="form-control form-control-plain">
+                <option value="Poly">Poly (Free — Company Branch)</option>
+                <option value="Bahir Dar Airport">Bahir Dar Airport (+500 ETB Fee)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="booking-pickup-date" class="field-label">Pickup Date</label>
+              <input id="booking-pickup-date" type="date" class="form-control form-control-plain" required>
+            </div>
+
+            <div class="form-group">
+              <label for="booking-return-date" class="field-label">Return Date</label>
+              <input id="booking-return-date" type="date" class="form-control form-control-plain" required>
+            </div>
+
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary btn-full">Book Now</button>
+            </div>
+          </form>
+
+          <div class="quick-booking-footer">
+            <span id="booking-duration-text">Estimated total for 1 day: <strong>0 ETB</strong></span>
+            <span id="booking-fee-text">Pickup Fee: <strong>0 ETB</strong></span>
+            <span id="booking-error" class="booking-error hidden">Return date must be on or after the pickup date.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="detail-section-title">Similar Cars</h2>
+        <div id="similar-cars-grid" class="similar-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-company">
+          <a href="index.html" class="footer-brand">
+            <span class="footer-logo">
+              <i class="fa-solid fa-car-side"></i>
+            </span>
+            <span>TanaCarRental</span>
+          </a>
+          <p class="footer-desc">
+            Reliable commercial car rentals with transparent daily pricing, well-maintained vehicles, and dedicated customer care.
+          </p>
+          <div class="social-links">
+            <a href="#contact">Facebook</a>
+            <a href="#contact">Instagram</a>
+            <a href="#contact">Telegram</a>
+            <a href="#contact">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cars.html">Our Cars</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact Information</h3>
+          <ul>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+251972058707</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>TanaCarRental@gmail.com</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Bahir Dar,Ethiopia</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PolyCarRental. All rights reserved.</p>
+        <p>Commercial Car Rental Management System</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/cars.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/car-details.js"></script>
+</body>
+</html>

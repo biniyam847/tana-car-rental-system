@@ -861,3 +861,362 @@ select {
     gap: 10px;
   }
 }
+/*  Car Details Page  */
+.breadcrumb-bar {
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 14px 0;
+}
+
+.breadcrumb-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #627188;
+}
+
+.breadcrumb-list a:hover {
+  color: #2563EB;
+}
+
+.breadcrumb-sep {
+  color: #CBD5E1;
+}
+
+.breadcrumb-current {
+  color: #0F172A;
+  font-weight: 600;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.detail-image-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.detail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.detail-category {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2563EB;
+}
+
+.detail-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid #E2E8F0;
+}
+
+.detail-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.detail-price-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.detail-price-row strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.detail-price-row span {
+  font-size: 15px;
+  color: #627188;
+}
+
+.detail-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #627188;
+}
+
+.detail-location-row {
+  padding-top: 16px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #627188;
+}
+
+.detail-location-row i {
+  color: #2563EB;
+  font-size: 16px;
+}
+
+.detail-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.detail-section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #0F172A;
+  margin-bottom: 24px;
+}
+
+.detail-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.detail-spec-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-spec-card i {
+  font-size: 20px;
+  color: #2563EB;
+}
+
+.detail-spec-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #627188;
+}
+
+.detail-spec-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.detail-features-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.detail-features-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: #1E293B;
+}
+
+.detail-features-list i {
+  color: #2563EB;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.quick-booking-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.quick-booking-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+}
+
+.quick-booking-header .detail-section-title {
+  margin-bottom: 4px;
+}
+
+.quick-booking-subtitle {
+  font-size: 15px;
+  color: #627188;
+}
+
+.quick-booking-rate {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  color: #627188;
+}
+
+.quick-booking-rate strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.quick-booking-form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0F172A;
+  margin-bottom: 6px;
+}
+
+.form-control-plain {
+  padding: 10px 14px;
+}
+
+.quick-booking-footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  color: #627188;
+}
+
+.quick-booking-footer strong {
+  color: #0F172A;
+}
+
+.booking-error {
+  color: #DC2626;
+  font-weight: 600;
+}
+
+.similar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.similar-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 1;
+}
+
+.similar-card-body h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.similar-card-footer {
+  padding-top: 16px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .detail-specs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .detail-features-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quick-booking-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .similar-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-title {
+    font-size: 28px;
+  }
+
+  .detail-specs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-features-list,
+  .quick-booking-form,
+  .similar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-booking-card {
+    padding: 20px;
+  }
+
+  .detail-cta-wrap .btn {
+    width: 100%;
+  }
+}
