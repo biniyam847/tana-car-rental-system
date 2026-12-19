@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Your Booking — TanaCarRental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html">
+        <img src="../images/logo/logo (2).png" alt="logo" class="brand-logo">
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link active">Our Cars</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <nav class="mobile-nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link active">Our Cars</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="mobile-nav-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="booking-main">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar booking-breadcrumb">
+      <div class="container">
+        <ul class="breadcrumb-list">
+          <li><a href="index.html">Home</a></li>
+          <li class="breadcrumb-sep">/</li>
+          <li><a href="cars.html">Our Cars</a></li>
+          <li class="breadcrumb-sep">/</li>
+          <li><a id="breadcrumb-details-link" href="car-details.html">Car Details</a></li>
+          <li class="breadcrumb-sep">/</li>
+          <li class="breadcrumb-current">Booking</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="booking-intro">
+      <div class="container">
+        <div class="booking-intro-text">
+          <h1>Complete Your Booking</h1>
+          <p>You're one step away from booking your next journey.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-workspace">
+      <div class="container">
+        <div class="booking-grid">
+
+          <div class="booking-form-col">
+            <form id="booking-form" class="booking-card booking-form">
+              <div class="booking-card-head">
+                <h2>Rental Schedule &amp; Pickup</h2>
+                <p>Choose your pickup location, dates, and times.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-pickup-location" class="field-label">Pickup Location</label>
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-location-dot input-icon"></i>
+                  <select id="booking-pickup-location" class="form-control" required>
+                    <option value="Poly">Poly (Company Headquarters) — 0 ETB</option>
+                    <option value="Bahir Dar Airport">Bahir Dar Airport — +500 ETB Pickup Fee</option>
+                  </select>
+                </div>
+                <p class="field-help">Poly pickup is free (0 ETB). Bahir Dar Airport pickup adds a 500 ETB delivery fee.</p>
+              </div>
+
+              <div class="booking-two-col">
+                <div class="form-group">
+                  <label for="booking-pickup-date" class="field-label">Pickup Date</label>
+                  <input id="booking-pickup-date" type="date" class="form-control form-control-plain" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="booking-pickup-time" class="field-label">Pickup Time</label>
+                  <input id="booking-pickup-time" type="time" value="09:00" class="form-control form-control-plain" required>
+                </div>
+              </div>
+
+              <div class="booking-two-col">
+                <div class="form-group">
+                  <label for="booking-return-date" class="field-label">Return Date</label>
+                  <input id="booking-return-date" type="date" class="form-control form-control-plain" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="booking-return-time" class="field-label">Return Time</label>
+                  <input id="booking-return-time" type="time" value="09:00" class="form-control form-control-plain" required>
+                </div>
+              </div>
+
+              <div id="booking-availability-note" class="booking-alert booking-alert-warning hidden">
+                <i class="fa-solid fa-circle-info"></i>
+                <p>This vehicle is currently marked unavailable. You can still prepare a booking request for future dates.</p>
+              </div>
+
+              <div id="booking-validation-error" class="booking-alert booking-alert-error hidden">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <p id="booking-validation-message">Return date must be after pickup date.</p>
+              </div>
+
+              <div id="booking-confirmation-alert" class="booking-alert booking-alert-success hidden">
+                <i class="fa-solid fa-circle-check"></i>
+                <div class="booking-alert-copy">
+                  <strong>Booking Request Prepared</strong>
+                  <p id="booking-confirmation-detail">
+                    Please log in or register to complete your reservation. Your selected car and booking details are saved.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <aside class="booking-car-col">
+            <div class="booking-card booking-car-card">
+              <div class="booking-car-image-box">
+                <img id="booking-car-image" src="" alt="Selected vehicle" class="booking-car-image">
+              </div>
+              <div class="booking-car-body">
+                <div class="booking-car-top">
+                  <div>
+                    <span id="booking-car-category" class="detail-category">Sedan</span>
+                    <h2 id="booking-car-name" class="booking-car-name">Loading Vehicle...</h2>
+                  </div>
+                  <div class="booking-car-rate-box">
+                    <strong id="booking-car-price">0 ETB</strong>
+                    <span>per day</span>
+                  </div>
+                </div>
+
+                <div class="booking-car-specs">
+                  <div class="booking-spec-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span id="booking-car-transmission">Auto</span>
+                  </div>
+                  <div class="booking-spec-item">
+                    <i class="fa-solid fa-user"></i>
+                    <span id="booking-car-seats">5 Seats</span>
+                  </div>
+                  <div class="booking-spec-item">
+                    <i id="booking-car-fuel-icon" class="fa-solid fa-gas-pump"></i>
+                    <span id="booking-car-fuel">Petrol</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="booking-card booking-summary-card">
+            <h2 class="booking-summary-title">Booking Price Summary</h2>
+
+            <div class="booking-summary-grid">
+              <dl class="booking-summary-list">
+                <div class="summary-row">
+                  <dt>Price per day</dt>
+                  <dd id="summary-daily-rate">0 ETB</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Number of rental days</dt>
+                  <dd id="summary-duration">1 Day</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Base rental cost</dt>
+                  <dd id="summary-rental-total">0 ETB</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Pickup location</dt>
+                  <dd id="summary-pickup-location">Poly</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Additional pickup fee</dt>
+                  <dd id="summary-additional">0 ETB</dd>
+                </div>
+                <div class="summary-row summary-row-total">
+                  <dt>Final total</dt>
+                  <dd id="summary-final-total">0 ETB</dd>
+                </div>
+              </dl>
+
+              <div class="booking-summary-note-col">
+                <p class="booking-summary-note">
+                  Please carefully review your pickup location, rental dates, and total price before confirming your booking.
+                </p>
+              </div>
+            </div>
+
+            <div class="booking-summary-action">
+              <button type="submit" form="booking-form" class="btn btn-primary btn-lg btn-full">
+                Confirm Booking
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-company">
+          <a href="index.html" class="footer-brand">
+            <span class="footer-logo">
+              <i class="fa-solid fa-car-side"></i>
+            </span>
+            <span>TanaCarRental</span>
+          </a>
+          <p class="footer-desc">
+            Reliable commercial car rentals with transparent daily pricing, well-maintained vehicles, and dedicated customer care.
+          </p>
+          <div class="social-links">
+            <a href="#contact">Facebook</a>
+            <a href="#contact">Instagram</a>
+            <a href="#contact">Telegram</a>
+            <a href="#contact">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cars.html">Our Cars</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact Information</h3>
+          <ul>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+251972058707</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>TanaCarRental@gmail.com</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Bahir Dar,Ethiopia</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PolyCarRental. All rights reserved.</p>
+        <p>Commercial Car Rental Management System</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/cars.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/booking.js"></script>
+</body>
+</html>

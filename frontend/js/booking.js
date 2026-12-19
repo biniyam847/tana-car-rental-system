@@ -1,0 +1,202 @@
+document.addEventListener('DOMContentLoaded', function () {
+  const allCars = typeof cars !== 'undefined' ? cars : [];
+  if (allCars.length === 0) return;
+
+  const AIRPORT_FEE = 500;
+  const params = new URLSearchParams(window.location.search);
+  const carId = params.get('id');
+
+  let selectedCar = allCars.find(function (item) {
+    return String(item.id) === String(carId);
+  });
+
+  if (!selectedCar) {
+    selectedCar = allCars[0];
+  }
+
+  document.title = 'Book ' + selectedCar.name + ' — TanaCarRental';
+  const detailsLink = document.getElementById('breadcrumb-details-link');
+  if (detailsLink) {
+    detailsLink.href = 'car-details.html?id=' + selectedCar.id;
+  }
+
+  const carImage = document.getElementById('booking-car-image');
+  if (carImage) {
+    carImage.src = selectedCar.image;
+    carImage.alt = selectedCar.alt || selectedCar.name;
+  }
+
+  const carCategory = document.getElementById('booking-car-category');
+  if (carCategory) carCategory.textContent = selectedCar.category;
+
+  const carName = document.getElementById('booking-car-name');
+  if (carName) carName.textContent = selectedCar.name;
+
+  const carPrice = document.getElementById('booking-car-price');
+  if (carPrice) carPrice.textContent = selectedCar.price.toLocaleString() + ' ETB';
+
+  const carTransmission = document.getElementById('booking-car-transmission');
+  if (carTransmission) carTransmission.textContent = selectedCar.transmission;
+
+  const carSeats = document.getElementById('booking-car-seats');
+  if (carSeats) carSeats.textContent = selectedCar.seats;
+
+  const carFuel = document.getElementById('booking-car-fuel');
+  if (carFuel) carFuel.textContent = selectedCar.fuel;
+
+  const carFuelIcon = document.getElementById('booking-car-fuel-icon');
+  if (carFuelIcon && selectedCar.fuelIcon) {
+    carFuelIcon.className = selectedCar.fuelIcon;
+  }
+
+  const availabilityNote = document.getElementById('booking-availability-note');
+  if (availabilityNote && selectedCar.availability !== 'Available') {
+    availabilityNote.classList.remove('hidden');
+  }
+
+  const bookingForm = document.getElementById('booking-form');
+  const locationSelect = document.getElementById('booking-pickup-location');
+  const pickupDateInput = document.getElementById('booking-pickup-date');
+  const pickupTimeInput = document.getElementById('booking-pickup-time');
+  const returnDateInput = document.getElementById('booking-return-date');
+  const returnTimeInput = document.getElementById('booking-return-time');
+
+  const summaryDailyRate = document.getElementById('summary-daily-rate');
+  const summaryDuration = document.getElementById('summary-duration');
+  const summaryRentalTotal = document.getElementById('summary-rental-total');
+  const summaryPickupLocation = document.getElementById('summary-pickup-location');
+  const summaryAdditional = document.getElementById('summary-additional');
+  const summaryFinalTotal = document.getElementById('summary-final-total');
+
+  const validationError = document.getElementById('booking-validation-error');
+  const validationMessage = document.getElementById('booking-validation-message');
+  const confirmationAlert = document.getElementById('booking-confirmation-alert');
+  const confirmationDetail = document.getElementById('booking-confirmation-detail');
+
+  const today = new Date();
+  const threeDaysLater = new Date(today);
+  threeDaysLater.setDate(today.getDate() + 3);
+
+  const paramLocation = params.get('location');
+  if (locationSelect && paramLocation) {
+    if (paramLocation === 'Bahir Dar Airport' || paramLocation === 'Airport') {
+      locationSelect.value = 'Bahir Dar Airport';
+    } else {
+      locationSelect.value = 'Poly';
+    }
+  }
+
+  if (pickupDateInput) {
+    pickupDateInput.value = params.get('pickup') || today.toISOString().split('T')[0];
+  }
+
+  if (returnDateInput) {
+    returnDateInput.value = params.get('return') || threeDaysLater.toISOString().split('T')[0];
+    if (pickupDateInput && pickupDateInput.value) {
+      returnDateInput.min = pickupDateInput.value;
+    }
+  }
+
+  function validateDates() {
+    if (!pickupDateInput || !returnDateInput || !pickupDateInput.value || !returnDateInput.value) {
+      return { valid: false, message: 'Please select both pickup and return dates.' };
+    }
+
+    returnDateInput.min = pickupDateInput.value;
+    const start = new Date(pickupDateInput.value);
+    const end = new Date(returnDateInput.value);
+
+    if (end <= start) {
+      return { valid: false, message: 'Return date must be after pickup date.' };
+    }
+
+    return { valid: true, start: start, end: end };
+  }
+
+  function updatePriceSummary() {
+    const dateCheck = validateDates();
+    let days = 1;
+
+    if (dateCheck.valid) {
+      days = Math.ceil((dateCheck.end - dateCheck.start) / (1000 * 60 * 60 * 24));
+      if (validationError) validationError.classList.add('hidden');
+    } else {
+      if (validationMessage) validationMessage.textContent = dateCheck.message;
+      if (validationError) validationError.classList.remove('hidden');
+      if (confirmationAlert) confirmationAlert.classList.add('hidden');
+    }
+
+    const location = locationSelect ? locationSelect.value : 'Poly';
+    const pickupFee = location === 'Bahir Dar Airport' ? AIRPORT_FEE : 0;
+    const baseCost = days * selectedCar.price;
+    const finalTotal = baseCost + pickupFee;
+
+    if (summaryDailyRate) summaryDailyRate.textContent = selectedCar.price.toLocaleString() + ' ETB';
+    if (summaryDuration) summaryDuration.textContent = days + (days === 1 ? ' Day' : ' Days');
+    if (summaryRentalTotal) summaryRentalTotal.textContent = baseCost.toLocaleString() + ' ETB';
+    if (summaryPickupLocation) summaryPickupLocation.textContent = location;
+    if (summaryAdditional) summaryAdditional.textContent = pickupFee.toLocaleString() + ' ETB';
+    if (summaryFinalTotal) summaryFinalTotal.textContent = finalTotal.toLocaleString() + ' ETB';
+
+    return {
+      valid: dateCheck.valid,
+      days: days,
+      location: location,
+      pickupFee: pickupFee,
+      baseCost: baseCost,
+      finalTotal: finalTotal
+    };
+  }
+
+  updatePriceSummary();
+
+  if (locationSelect) locationSelect.addEventListener('change', updatePriceSummary);
+  if (pickupDateInput) pickupDateInput.addEventListener('change', updatePriceSummary);
+  if (returnDateInput) returnDateInput.addEventListener('change', updatePriceSummary);
+
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const summary = updatePriceSummary();
+      if (!summary.valid) return;
+
+      const pendingBooking = {
+        carId: selectedCar.id,
+        carName: selectedCar.name,
+        pickupLocation: summary.location,
+        pickupDate: pickupDateInput.value,
+        pickupTime: pickupTimeInput ? pickupTimeInput.value : '09:00',
+        returnDate: returnDateInput.value,
+        returnTime: returnTimeInput ? returnTimeInput.value : '09:00',
+        days: summary.days,
+        dailyRate: selectedCar.price,
+        pickupFee: summary.pickupFee,
+        finalTotal: summary.finalTotal
+      };
+
+      try {
+        sessionStorage.setItem('tanacar_pending_booking', JSON.stringify(pendingBooking));
+      } catch (err) {
+      }
+
+      if (confirmationDetail) {
+        confirmationDetail.textContent =
+          'Reservation prepared for ' +
+          selectedCar.name +
+          ' (' +
+          summary.days +
+          (summary.days === 1 ? ' Day' : ' Days') +
+          ', ' +
+          summary.location +
+          ' pickup, ' +
+          summary.finalTotal.toLocaleString() +
+          ' ETB). Please log in or register to complete your booking.';
+      }
+
+      if (confirmationAlert) {
+        confirmationAlert.classList.remove('hidden');
+      }
+    });
+  }
+});
