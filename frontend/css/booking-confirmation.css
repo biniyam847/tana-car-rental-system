@@ -1,0 +1,562 @@
+.header-spacer {
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.confirm-main {
+  background: #F8FAFC;
+  flex: 1;
+}
+
+.confirm-error-section {
+  padding: 64px 0 88px;
+}
+
+.confirm-error-card {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 1px solid #DC2626;
+  border-radius: 12px;
+  padding: 40px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.confirm-error-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #F8FAFC;
+  border: 1px solid #DC2626;
+  color: #DC2626;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirm-error-card h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.confirm-error-card p {
+  font-size: 15px;
+  color: #627188;
+  line-height: 1.6;
+}
+
+.confirm-error-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Success Banner */
+.confirm-hero {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 40px 0 44px;
+}
+
+.confirm-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.confirm-hero-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 680px;
+}
+
+.confirm-success-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #DCFCE7;
+  color: #16A34A;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.confirm-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.confirm-title-row h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.confirm-subtitle {
+  font-size: 15px;
+  color: #627188;
+  margin-top: 8px;
+}
+
+.confirm-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0F172A;
+  white-space: nowrap;
+}
+
+.confirm-status-badge i {
+  color: #D97706;
+  font-size: 11px;
+}
+
+.confirm-status-badge-sm {
+  padding: 3px 10px;
+}
+
+.confirm-ref-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.confirm-ref-label {
+  font-size: 12px;
+  color: #627188;
+}
+
+.confirm-ref-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main Grid */
+.confirm-workspace {
+  padding: 44px 0 64px;
+}
+
+.confirm-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.confirm-left-col,
+.confirm-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.confirm-card,
+.confirm-vehicle-card,
+.confirm-status-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.confirm-card {
+  padding: 28px;
+}
+
+.confirm-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.confirm-card-head i {
+  color: #2563EB;
+  font-size: 17px;
+}
+
+.confirm-card-head h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+/* Customer Info */
+.confirm-customer-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.confirm-customer-full {
+  grid-column: span 2;
+}
+
+.confirm-customer-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.confirm-small-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #2563EB;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.confirm-customer-item dt {
+  font-size: 12px;
+  color: #627188;
+}
+
+.confirm-customer-item dd {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0F172A;
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+/* Booking Details */
+.confirm-details-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.confirm-detail-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.confirm-detail-box dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #627188;
+}
+
+.confirm-detail-box dt i {
+  color: #2563EB;
+}
+
+.confirm-detail-box dt i.icon-dark {
+  color: #0F172A;
+}
+
+.confirm-detail-box dd {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0F172A;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Price Summary */
+.confirm-price-list {
+  margin-top: 12px;
+}
+
+.confirm-price-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+}
+
+.confirm-price-row:last-child {
+  border-bottom: none;
+}
+
+.confirm-price-row span {
+  color: #627188;
+}
+
+.confirm-price-row strong {
+  color: #0F172A;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm-price-total {
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #CBD5E1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.confirm-price-total span {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.confirm-price-total strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2563EB;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm-status-card {
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.confirm-info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #DBE1FF;
+  color: #00174B;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.confirm-status-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.confirm-status-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.confirm-status-head h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.confirm-status-copy p {
+  font-size: 14px;
+  color: #627188;
+  line-height: 1.55;
+}
+
+.confirm-vehicle-card {
+  overflow: hidden;
+}
+
+.confirm-vehicle-head {
+  padding: 16px 24px;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.confirm-vehicle-head h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.confirm-category-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #DBE1FF;
+  color: #00174B;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.confirm-vehicle-image-box {
+  aspect-ratio: 16 / 10;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  overflow: hidden;
+}
+
+.confirm-vehicle-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.confirm-vehicle-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.confirm-vehicle-body h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.confirm-vehicle-specs {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #627188;
+}
+
+.confirm-vehicle-specs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.confirm-vehicle-specs i {
+  color: #2563EB;
+}
+
+.confirm-vehicle-rate {
+  padding-top: 16px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.confirm-rate-label {
+  font-size: 13px;
+  color: #627188;
+}
+
+.confirm-rate-value strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm-rate-value span {
+  font-size: 13px;
+  color: #627188;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .confirm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-spacer {
+    display: none;
+  }
+
+  .confirm-hero {
+    padding: 32px 0;
+  }
+
+  .confirm-title-row h1 {
+    font-size: 28px;
+  }
+
+  .confirm-workspace {
+    padding: 32px 0 48px;
+  }
+
+  .confirm-card,
+  .confirm-vehicle-body {
+    padding: 20px;
+  }
+
+  .confirm-customer-grid,
+  .confirm-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .confirm-customer-full {
+    grid-column: span 1;
+  }
+
+  .confirm-error-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .confirm-error-actions .btn {
+    width: 100%;
+  }
+}

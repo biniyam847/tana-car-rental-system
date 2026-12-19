@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Request Submitted — TanaCarRental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/booking-confirmation.css">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html">
+        <img src="../images/logo/logo (2).png" alt="logo" class="brand-logo">
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link">Our Cars</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-spacer"></div>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <nav class="mobile-nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="cars.html" class="nav-link">Our Cars</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="confirm-main">
+
+    <section id="booking-error-state" class="confirm-error-section hidden">
+      <div class="container">
+        <div class="confirm-error-card">
+          <div class="confirm-error-icon">
+            <i class="fa-solid fa-circle-exclamation"></i>
+          </div>
+          <h1>Unable to Retrieve Booking</h1>
+          <p id="booking-error-text">
+            We could not find a booking record to display. Please select a vehicle and submit a booking request first.
+          </p>
+          <div class="confirm-error-actions">
+            <a href="cars.html" class="btn btn-primary btn-lg">Browse Our Cars</a>
+            <a href="index.html" class="btn btn-outline btn-lg">Return to Homepage</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="booking-confirmed-content">
+
+
+      <section class="confirm-hero">
+        <div class="container confirm-hero-inner">
+          <div class="confirm-hero-left">
+            <div class="confirm-success-icon">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+              <div class="confirm-title-row">
+                <h1>Booking Request Submitted!</h1>
+                <span class="confirm-status-badge">
+                  <i class="fa-solid fa-clock"></i>
+                  <span id="hero-booking-status">Pending Approval</span>
+                </span>
+              </div>
+              <p class="confirm-subtitle">
+                Thank you for choosing TanaCarRental. Your booking request has been successfully received.
+              </p>
+            </div>
+          </div>
+
+          <div class="confirm-ref-box">
+            <span class="confirm-ref-label">Booking Reference</span>
+            <strong id="hero-booking-ref" class="confirm-ref-value">TAN-2026-0000</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="confirm-workspace">
+        <div class="container">
+          <div class="confirm-grid">
+
+            <div class="confirm-left-col">
+
+              <article class="confirm-card">
+                <div class="confirm-card-head">
+                  <i class="fa-solid fa-user"></i>
+                  <h2>Customer Information</h2>
+                </div>
+                <dl class="confirm-customer-grid">
+                  <div class="confirm-customer-item">
+                    <div class="confirm-small-icon">
+                      <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <div>
+                      <dt>Full Name</dt>
+                      <dd id="customer-full-name">—</dd>
+                    </div>
+                  </div>
+
+                  <div class="confirm-customer-item">
+                    <div class="confirm-small-icon">
+                      <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                      <dt>Phone Number</dt>
+                      <dd id="customer-phone">—</dd>
+                    </div>
+                  </div>
+
+                  <div class="confirm-customer-item confirm-customer-full">
+                    <div class="confirm-small-icon">
+                      <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                      <dt>Email Address</dt>
+                      <dd id="customer-email">—</dd>
+                    </div>
+                  </div>
+                </dl>
+              </article>
+
+              <article class="confirm-card">
+                <div class="confirm-card-head">
+                  <i class="fa-solid fa-calendar-check"></i>
+                  <h2>Booking Details</h2>
+                </div>
+
+                <dl class="confirm-details-grid">
+                  <div class="confirm-detail-box">
+                    <dt><i class="fa-solid fa-location-dot"></i><span>Pickup Location</span></dt>
+                    <dd id="detail-pickup-location">—</dd>
+                  </div>
+
+                  <div class="confirm-detail-box">
+                    <dt><i class="fa-solid fa-hourglass-half"></i><span>Total Rental Duration</span></dt>
+                    <dd id="detail-duration">—</dd>
+                  </div>
+
+                  <div class="confirm-detail-box">
+                    <dt><i class="fa-solid fa-calendar-day"></i><span>Pickup Date</span></dt>
+                    <dd id="detail-pickup-date">—</dd>
+                  </div>
+
+                  <div class="confirm-detail-box">
+                    <dt><i class="fa-solid fa-clock"></i><span>Pickup Time</span></dt>
+                    <dd id="detail-pickup-time">—</dd>
+                  </div>
+
+                  <div class="confirm-detail-box">
+                    <dt><i class="fa-solid fa-calendar-days icon-dark"></i><span>Return Date</span></dt>
+                    <dd id="detail-return-date">—</dd>
+                  </div>
+
+                  <div class="confirm-detail-box">
+                    <dt><i class="fa-solid fa-clock icon-dark"></i><span>Return Time</span></dt>
+                    <dd id="detail-return-time">—</dd>
+                  </div>
+                </dl>
+              </article>
+
+              <article class="confirm-card">
+                <div class="confirm-card-head">
+                  <i class="fa-solid fa-receipt"></i>
+                  <h2>Price Summary</h2>
+                </div>
+
+                <div class="confirm-price-list">
+                  <div class="confirm-price-row">
+                    <span>Daily rental rate</span>
+                    <strong id="pay-price-per-day">0 ETB</strong>
+                  </div>
+                  <div class="confirm-price-row">
+                    <span>Number of rental days</span>
+                    <strong id="pay-rental-days">0 Days</strong>
+                  </div>
+                  <div class="confirm-price-row">
+                    <span>Total rental cost</span>
+                    <strong id="pay-base-cost">0 ETB</strong>
+                  </div>
+                  <div id="pay-pickup-fee-row" class="confirm-price-row hidden">
+                    <span id="pay-pickup-fee-label">Airport pickup additional fee</span>
+                    <strong id="pay-pickup-fee">0 ETB</strong>
+                  </div>
+                </div>
+
+                <div class="confirm-price-total">
+                  <span>Final Total (ETB)</span>
+                  <strong id="pay-final-total">0 ETB</strong>
+                </div>
+              </article>
+
+              <div class="confirm-status-card">
+                <div class="confirm-info-icon">
+                  <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <div class="confirm-status-copy">
+                  <div class="confirm-status-head">
+                    <h3>Booking Status Information</h3>
+                    <span class="confirm-status-badge confirm-status-badge-sm">
+                      <i class="fa-solid fa-clock"></i>
+                      <span id="status-info-label">Pending Approval</span>
+                    </span>
+                  </div>
+                  <p>
+                    Your booking request is currently pending approval. Our administrator will review your request and update your booking status.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="confirm-right-col">
+
+              <article class="confirm-vehicle-card">
+                <div class="confirm-vehicle-head">
+                  <h2>Vehicle Information</h2>
+                  <span id="car-category-badge" class="confirm-category-badge">—</span>
+                </div>
+
+                <div class="confirm-vehicle-image-box">
+                  <img id="reserved-car-image" src="" alt="Selected rental vehicle" class="confirm-vehicle-image">
+                </div>
+
+                <div class="confirm-vehicle-body">
+                  <div>
+                    <h3 id="reserved-car-name">Loading Vehicle...</h3>
+                    <div class="confirm-vehicle-specs">
+                      <span>
+                        <i class="fa-solid fa-gears"></i>
+                        <span id="reserved-car-transmission">—</span>
+                      </span>
+                      <span>
+                        <i class="fa-solid fa-users"></i>
+                        <span id="reserved-car-seats">—</span>
+                      </span>
+                      <span>
+                        <i id="reserved-car-fuel-icon" class="fa-solid fa-gas-pump"></i>
+                        <span id="reserved-car-fuel">—</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="confirm-vehicle-rate">
+                    <span class="confirm-rate-label">Daily Rental Price</span>
+                    <div class="confirm-rate-value">
+                      <strong id="reserved-car-rate">0 ETB</strong>
+                      <span>/day</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <div class="confirm-actions">
+                <a id="view-my-bookings-btn" href="my-bookings.html" class="btn btn-primary btn-lg btn-full">
+                  <i class="fa-solid fa-list-check"></i>
+                  <span>View My Bookings</span>
+                </a>
+                <a id="back-to-home-btn" href="index.html" class="btn btn-outline btn-lg btn-full">
+                  <i class="fa-solid fa-house"></i>
+                  <span>Return to Homepage</span>
+                </a>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-company">
+          <a href="index.html" class="footer-brand">
+            <span class="footer-logo">
+              <i class="fa-solid fa-car-side"></i>
+            </span>
+            <span>TanaCarRental</span>
+          </a>
+          <p class="footer-desc">
+            Reliable commercial car rentals with transparent daily pricing, well-maintained vehicles, and dedicated customer care.
+          </p>
+          <div class="social-links">
+            <a href="#contact">Facebook</a>
+            <a href="#contact">Instagram</a>
+            <a href="#contact">Telegram</a>
+            <a href="#contact">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cars.html">Our Cars</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact Information</h3>
+          <ul>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+251972058707</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>TanaCarRental@gmail.com</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Bahir Dar, Ethiopia</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 TanaCarRental. All rights reserved.</p>
+        <p>Commercial Car Rental Management System</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/cars.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/booking-confirmation.js"></script>
+</body>
+</html>

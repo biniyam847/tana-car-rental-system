@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (carName) carName.textContent = selectedCar.name;
 
   const carPrice = document.getElementById('booking-car-price');
-  if (carPrice) carPrice.textContent = selectedCar.price.toLocaleString() + ' ETB';
+  if (carPrice) carPrice.textContent = selectedCar.price.toLocaleString('en-US') + ' ETB';
 
   const carTransmission = document.getElementById('booking-car-transmission');
   if (carTransmission) carTransmission.textContent = selectedCar.transmission;
@@ -103,8 +103,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     returnDateInput.min = pickupDateInput.value;
-    const start = new Date(pickupDateInput.value);
-    const end = new Date(returnDateInput.value);
+    const start = new Date(pickupDateInput.value + 'T00:00:00');
+    const end = new Date(returnDateInput.value + 'T00:00:00');
 
     if (end <= start) {
       return { valid: false, message: 'Return date must be after pickup date.' };
@@ -131,12 +131,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const baseCost = days * selectedCar.price;
     const finalTotal = baseCost + pickupFee;
 
-    if (summaryDailyRate) summaryDailyRate.textContent = selectedCar.price.toLocaleString() + ' ETB';
+    if (summaryDailyRate) summaryDailyRate.textContent = selectedCar.price.toLocaleString('en-US') + ' ETB';
     if (summaryDuration) summaryDuration.textContent = days + (days === 1 ? ' Day' : ' Days');
-    if (summaryRentalTotal) summaryRentalTotal.textContent = baseCost.toLocaleString() + ' ETB';
+    if (summaryRentalTotal) summaryRentalTotal.textContent = baseCost.toLocaleString('en-US') + ' ETB';
     if (summaryPickupLocation) summaryPickupLocation.textContent = location;
-    if (summaryAdditional) summaryAdditional.textContent = pickupFee.toLocaleString() + ' ETB';
-    if (summaryFinalTotal) summaryFinalTotal.textContent = finalTotal.toLocaleString() + ' ETB';
+    if (summaryAdditional) summaryAdditional.textContent = pickupFee.toLocaleString('en-US') + ' ETB';
+    if (summaryFinalTotal) summaryFinalTotal.textContent = finalTotal.toLocaleString('en-US') + ' ETB';
 
     return {
       valid: dateCheck.valid,
@@ -161,24 +161,46 @@ document.addEventListener('DOMContentLoaded', function () {
       const summary = updatePriceSummary();
       if (!summary.valid) return;
 
+      const randomCode = String(Math.floor(1000 + Math.random() * 9000));
+      const bookingRef = 'TAN-' + new Date().getFullYear() + '-' + randomCode;
+
+      let savedUser = null;
+      try {
+        const userRaw =
+          sessionStorage.getItem('tanaCar_user') ||
+          localStorage.getItem('tanaCar_user');
+        if (userRaw) savedUser = JSON.parse(userRaw);
+      } catch (err) {}
+
       const pendingBooking = {
+        bookingRef: bookingRef,
+        status: 'Pending Approval',
         carId: selectedCar.id,
         carName: selectedCar.name,
+        carCategory: selectedCar.category,
+        carImage: selectedCar.image,
+        transmission: selectedCar.transmission,
+        seats: selectedCar.seats,
+        fuelType: selectedCar.fuel,
         pickupLocation: summary.location,
         pickupDate: pickupDateInput.value,
         pickupTime: pickupTimeInput ? pickupTimeInput.value : '09:00',
         returnDate: returnDateInput.value,
         returnTime: returnTimeInput ? returnTimeInput.value : '09:00',
-        days: summary.days,
-        dailyRate: selectedCar.price,
+        rentalDays: summary.days,
+        pricePerDay: selectedCar.price,
+        baseRentalCost: summary.baseCost,
         pickupFee: summary.pickupFee,
-        finalTotal: summary.finalTotal
+        finalTotal: summary.finalTotal,
+        customerName: savedUser ? (savedUser.fullName || savedUser.name) : '',
+        customerEmail: savedUser ? savedUser.email : '',
+        customerPhone: savedUser ? savedUser.phone : ''
       };
 
       try {
-        sessionStorage.setItem('tanacar_pending_booking', JSON.stringify(pendingBooking));
-      } catch (err) {
-      }
+        sessionStorage.setItem('tanaCar_pending_booking', JSON.stringify(pendingBooking));
+        localStorage.setItem('tanaCar_pending_booking', JSON.stringify(pendingBooking));
+      } catch (err) {}
 
       if (confirmationDetail) {
         confirmationDetail.textContent =
@@ -190,12 +212,32 @@ document.addEventListener('DOMContentLoaded', function () {
           ', ' +
           summary.location +
           ' pickup, ' +
-          summary.finalTotal.toLocaleString() +
-          ' ETB). Please log in or register to complete your booking.';
+          summary.finalTotal.toLocaleString('en-US') +
+          ' ETB).';
       }
 
       if (confirmationAlert) {
         confirmationAlert.classList.remove('hidden');
+      }
+
+      const query = new URLSearchParams({
+        ref: bookingRef,
+        id: selectedCar.id,
+        location: summary.location,
+        pickup: pickupDateInput.value,
+        ptime: pickupTimeInput ? pickupTimeInput.value : '09:00',
+        return: returnDateInput.value,
+        rtime: returnTimeInput ? returnTimeInput.value : '09:00'
+      });
+
+      const isLoggedIn =
+        sessionStorage.getItem('tanaCar_customer_logged_in') === 'true' ||
+        localStorage.getItem('tanaCar_customer_logged_in') === 'true';
+
+      if (isLoggedIn) {
+        window.location.href = 'booking-confirmation.html?' + query.toString();
+      } else {
+        window.location.href = 'login.html?redirect=booking';
       }
     });
   }
