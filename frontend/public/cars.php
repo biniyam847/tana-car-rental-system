@@ -374,8 +374,9 @@ function buildPageUrl($page) {
                     </div>
                     <!-- CAR ACTIONS -->
                     <div class="car-actions">
-                      <a href="car-details.html?id=<?php echo (int)$car['car_id']; ?>" class="btn btn-outline btn-sm">Details</a>
-                      <a href="booking.html?id=<?php echo (int)$car['car_id']; ?>" class="btn btn-primary btn-sm">Rent Now</a>
+                      
+                      <a href="car-details.php?id=<?= (int)$car['car_id'] ?>" class="btn btn-outline btn-sm">View Details</a>
+                      <a href="booking.php?id=<?php echo (int)$car['car_id']; ?>" class="btn btn-primary btn-sm">Rent Now</a>
                     </div>
                   </footer>
                 </div>
