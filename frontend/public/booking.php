@@ -201,7 +201,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 'total_amount' => $final_total
             ];
 
-            header('Location: login.html?redirect=booking');
+            header('Location: login.php?redirect=booking');
             exit;
         }
     }

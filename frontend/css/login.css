@@ -1,8 +1,14 @@
+
+/* Main Layout */
+
 .auth-main {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 580px;
 }
+
+
+/* Login Image*/
 
 .auth-image-side {
   background: #0F172A;
@@ -14,6 +20,9 @@
   height: 100%;
   object-fit: cover;
 }
+
+
+/* Login Form Layout*/
 
 .auth-form-side {
   display: flex;
@@ -40,6 +49,9 @@
   margin-top: 8px;
 }
 
+
+/* Login Alerts and Notifications*/
+
 .alert-box {
   margin-top: 20px;
   padding: 14px;
@@ -55,6 +67,7 @@
 .alert-box i {
   font-size: 16px;
   margin-top: 2px;
+  flex-shrink: 0;
 }
 
 .alert-info {
@@ -72,6 +85,9 @@
   background: #DCFCE7;
   color: #14532D;
 }
+
+
+/* Login Form */
 
 .auth-form {
   margin-top: 28px;
@@ -92,6 +108,9 @@
   gap: 12px;
 }
 
+
+/* Forgot Password*/
+
 .forgot-link {
   background: transparent;
   border: none;
@@ -105,6 +124,9 @@
   color: #0F172A;
 }
 
+
+/* Login Input Fields */
+
 .auth-input {
   padding-top: 12px;
   padding-bottom: 12px;
@@ -115,6 +137,9 @@
 .auth-input:focus {
   background: #FFFFFF;
 }
+
+
+/* Password Visibility*/
 
 .password-input {
   padding-right: 42px;
@@ -140,90 +165,34 @@
   color: #0F172A;
 }
 
-.forgot-panel {
-  border: 1px solid #E2E8F0;
-  border-radius: 10px;
-  background: #F8FAFC;
-  padding: 16px;
+
+/* Remember Me*/
+
+.remember-password-row {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  margin-top: -8px;
 }
 
-.forgot-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.forgot-header h2 {
-  font-size: 14px;
-  font-weight: 600;
-  color: #0F172A;
-}
-
-.forgot-desc {
-  font-size: 12px;
+.remember-password-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
   color: #627188;
-  margin-top: 2px;
-}
-
-.close-panel-btn {
-  border: none;
-  background: transparent;
-  color: #627188;
-  font-size: 15px;
   cursor: pointer;
 }
 
-.close-panel-btn:hover {
-  color: #0F172A;
+.remember-password-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563EB;
+  cursor: pointer;
 }
 
-.forgot-row {
-  display: flex;
-  gap: 10px;
-}
 
-.recovery-input {
-  flex: 1;
-  padding: 8px 12px;
-  border: 1px solid #CBD5E1;
-  border-radius: 8px;
-  background: #FFFFFF;
-  color: #1E293B;
-  font-size: 14px;
-}
-
-.recovery-input:focus {
-  outline: none;
-  border-color: #2563EB;
-}
-
-.btn-dark {
-  background: #0F172A;
-  color: #FFFFFF;
-  font-size: 13px;
-  padding: 8px 14px;
-}
-
-.btn-dark:hover {
-  background: #2563EB;
-}
-
-.recovery-feedback {
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.recovery-success {
-  color: #16A34A;
-}
-
-.recovery-error {
-  color: #DC2626;
-}
+/* Login Button*/
 
 .btn-submit {
   width: 100%;
@@ -235,6 +204,9 @@
   opacity: 0.7;
   cursor: not-allowed;
 }
+
+
+/* Sign Up Link*/
 
 .auth-switch-text {
   margin-top: 24px;
@@ -255,11 +227,15 @@
 }
 
 .hidden,
-.alert-box.hidden,
-.forgot-panel.hidden {
+.alert-box.hidden {
   display: none;
 }
+
+
+/* Responsive Design*/
+
 @media (max-width: 768px) {
+
   .auth-main {
     grid-template-columns: 1fr;
   }
@@ -272,7 +248,4 @@
     font-size: 28px;
   }
 
-  .forgot-row {
-    flex-direction: column;
-  }
 }
