@@ -1,160 +1,160 @@
+/* PAGE INTRODUCTION */
 .page-intro {
   background-color: #F8FAFC;
-  border-bottom: 1px solid #E2E8F0;
-  padding: 44px 0;
+  border-bottom: none;
+  padding: 28px 0 8px;
 }
-
 .page-intro-text {
   max-width: 670px;
 }
-
 .page-intro-text h1 {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 36px;
+  font-size: 28px;
   font-weight: 700;
   color: #0F172A;
 }
-
 .page-intro-text p {
-  font-size: 18px;
+  font-size: 14px;
   color: #627188;
-  margin-top: 10px;
+  margin-top: 6px;
 }
+/* SEARCH AND FILTER SECTION */
 .filter-section {
-  background-color: #FFFFFF;
+  background-color: #F8FAFC;
   border-bottom: 1px solid #E2E8F0;
-  padding: 24px 0;
+  padding: 14px 0 24px;
 }
-
+/* Main filter form */
 .filter-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  grid-template-columns:
+    minmax(150px, 1.5fr)
+    repeat(5, minmax(90px, 1fr))
+    auto auto;
+  grid-template-areas:
+    "search category transmission fuel price availability search-button reset";
+  align-items: end;
+  gap: 10px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 16px;
 }
-
-.search-row {
-  display: flex;
-  gap: 12px;
+/* Allow nested elements to participate in the main grid */
+.search-row,
+.filter-box,
+.filter-grid,
+.filter-actions {
+  display: contents;
 }
-
+/* Search input */
 .search-input-wrap {
   position: relative;
-  flex: 1;
   display: flex;
   align-items: center;
+  min-width: 0;
+  grid-area: search;
 }
-
 .search-icon {
   position: absolute;
-  left: 14px;
+  left: 12px;
   color: #627188;
-  font-size: 16px;
+  font-size: 13px;
 }
-
 .search-input {
   width: 100%;
-  padding: 11px 16px 11px 42px;
+  height: 40px;
+  padding: 9px 12px 9px 34px;
   border: 1px solid #CBD5E1;
   border-radius: 8px;
   background-color: #FFFFFF;
   color: #1E293B;
-  font-size: 15px;
+  font-size: 13px;
 }
-
 .search-input:focus {
   outline: none;
   border-color: #2563EB;
 }
-
-.btn-search {
-  padding: 11px 24px;
-}
-
-.filter-box {
-  background-color: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
-  padding: 16px;
-}
-
-.filter-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 12px;
-  align-items: end;
-}
-
+/* Filter groups */
 .filter-group {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
+  min-width: 0;
 }
-
+.filter-group:nth-child(1) {
+  grid-area: category;
+}
+.filter-group:nth-child(2) {
+  grid-area: transmission;
+}
+.filter-group:nth-child(3) {
+  grid-area: fuel;
+}
+.filter-group:nth-child(4) {
+  grid-area: price;
+}
+.filter-group:nth-child(5) {
+  grid-area: availability;
+}
 .filter-group label {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   color: #0F172A;
 }
-
+/* Select and input fields */
 .filter-select,
 .filter-input {
   width: 100%;
+  height: 40px;
   padding: 8px 10px;
   border: 1px solid #CBD5E1;
   border-radius: 8px;
   background-color: #FFFFFF;
   color: #1E293B;
-  font-size: 13px;
+  font-size: 12px;
 }
-
 .filter-select:focus,
 .filter-input:focus {
   outline: none;
   border-color: #2563EB;
 }
-
+/* Price range */
 .price-inputs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 5px;
 }
-
-.filter-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.btn-dark {
-  background-color: #0F172A;
-  color: #FFFFFF;
-}
-
-.btn-dark:hover {
-  background-color: #2563EB;
-}
-
-.btn-apply {
-  flex: 1;
-  padding: 9px 12px;
+/* Search Cars button */
+.btn-search {
+  grid-area: search-button;
+  height: 40px;
+  padding: 0 18px;
   font-size: 13px;
+  border-radius: 8px;
+  white-space: nowrap;
 }
-
+/* Clear Filters button */
 .btn-reset {
-  background-color: transparent;
+  grid-area: reset;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 12px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background-color: #FFFFFF;
   color: #627188;
-  padding: 9px 10px;
-  font-size: 13px;
+  white-space: nowrap;
 }
-
 .btn-reset:hover {
+  background-color: #F8FAFC;
   color: #0F172A;
+  border-color: #CBD5E1;
 }
-
+/* CARS LISTING SECTION */
 .cars-section {
   padding: 56px 0;
 }
-
 .listings-header {
   display: flex;
   align-items: center;
@@ -165,32 +165,27 @@
   padding-bottom: 20px;
   border-bottom: 1px solid #E2E8F0;
 }
-
 .listings-header h2 {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 24px;
   font-weight: 600;
   color: #0F172A;
 }
-
 .results-count {
   font-size: 13px;
   color: #627188;
   margin-top: 4px;
 }
-
 .sort-wrap {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-
 .sort-wrap label {
   font-size: 13px;
   font-weight: 500;
   color: #627188;
 }
-
 .sort-select {
   padding: 8px 14px;
   border: 1px solid #CBD5E1;
@@ -200,51 +195,43 @@
   font-size: 13px;
   font-weight: 500;
 }
-
 .sort-select:focus {
   outline: none;
   border-color: #2563EB;
 }
-
+/* CAR GRID AND CARDS */
 .cars-grid {
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
-
 .car-image-box {
   height: 230px;
 }
-
 .badge-unavailable {
   background-color: #FFFFFF;
   color: #627188;
   border-color: #CBD5E1;
 }
-
 .car-body {
   padding: 20px;
   gap: 16px;
 }
-
 .car-category {
   font-size: 12px;
   font-weight: 600;
   color: #2563EB;
 }
-
 .car-info h3 {
   margin-top: 4px;
 }
-
 .car-footer {
   padding-top: 16px;
   align-items: center;
 }
-
 .price-value strong {
   font-size: 18px;
 }
-
+/* EMPTY FILTER RESULTS */
 .empty-state {
   background-color: #F8FAFC;
   border: 1px solid #E2E8F0;
@@ -253,12 +240,10 @@
   text-align: center;
   margin-top: 24px;
 }
-
 .empty-icon {
   font-size: 36px;
   color: #627188;
 }
-
 .empty-state h3 {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 20px;
@@ -266,13 +251,22 @@
   color: #0F172A;
   margin-top: 12px;
 }
-
 .empty-state p {
   font-size: 15px;
   color: #627188;
   margin-top: 6px;
   margin-bottom: 20px;
 }
+/* Center empty state across the entire cars grid */
+.cars-grid .empty-state {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 600px;
+    margin: 40px 0;
+    box-sizing: border-box;
+}
+/* PAGINATION */
 .pagination-wrap {
   margin-top: 48px;
   padding-top: 32px;
@@ -282,13 +276,11 @@
   align-items: center;
   gap: 12px;
 }
-
 .pagination-buttons {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
-
 .page-btn {
   display: inline-flex;
   align-items: center;
@@ -302,65 +294,110 @@
   font-weight: 500;
   cursor: pointer;
 }
-
 .page-btn:hover {
   background-color: #F8FAFC;
 }
-
 .page-disabled {
   color: #627188;
   opacity: 0.6;
   cursor: not-allowed;
 }
-
-.page-num {
-  width: 36px;
-  height: 36px;
+.page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pagination-wrap .pagination-buttons .page-numbers .page-num {
+  width: 42px !important;
+  min-width: 42px;
+  height: 42px !important;
+  padding: 0 10px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid #E2E8F0;
-  border-radius: 8px;
+  border-radius: 9px;
   background-color: #FFFFFF;
   color: #0F172A;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 15px !important;
+  font-weight: 600;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
-
-.page-num:hover {
-  background-color: #F8FAFC;
+.pagination-wrap .pagination-buttons .page-numbers .page-num:hover {
+  background-color: #F1F5F9;
+  border-color: #2563EB;
+  color: #2563EB;
 }
-
-.page-num.active {
+.pagination-wrap .pagination-buttons .page-numbers .page-num.active {
   background-color: #2563EB;
   color: #FFFFFF;
   border-color: #2563EB;
 }
-
 .page-info {
   font-size: 13px;
   color: #627188;
 }
-
-@media (max-width: 1024px) {
-  .filter-grid {
-    grid-template-columns: repeat(3, 1fr);
+/* RESPONSIVE DESIGN */
+/* Tablet and smaller desktop */
+@media (max-width: 1200px) {
+  .filter-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "search search search"
+      "category transmission fuel"
+      "price availability search-button"
+      "reset reset reset";
   }
-
+}
+/* Tablet */
+@media (max-width: 1024px) {
   .cars-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-
+/* Mobile */
 @media (max-width: 768px) {
   .page-intro-text h1 {
-    font-size: 28px;
+    font-size: 24px;
   }
-
+  .filter-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "search search"
+      "category transmission"
+      "fuel availability"
+      "price price"
+      "search-button reset";
+    padding: 14px;
+    gap: 12px;
+  }
   .search-row {
     flex-direction: column;
   }
-
-  .filter-grid,
+  .btn-search,
+  .btn-reset {
+    width: 100%;
+  }
   .cars-grid {
     grid-template-columns: 1fr;
+  }
+}
+/* Small mobile */
+@media (max-width: 480px) {
+  .filter-form {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "search"
+      "category"
+      "transmission"
+      "fuel"
+      "price"
+      "availability"
+      "search-button"
+      "reset";
+  }
+  .listings-header {
+    align-items: flex-start;
   }
 }
