@@ -5,27 +5,44 @@ session_start();
 require_once __DIR__ . "/../../config/database.php";
 
 // Redirect destination.
-$redirect = $_POST['redirect'] ?? $_GET['redirect'] ?? '';
+$redirect = !empty($_POST['redirect'])
+    ? $_POST['redirect']
+    : ($_GET['redirect'] ?? '');
 
 // Default login messages.
 $error_message = '';
+
+// Check whether a pending booking exists.
 $pending_booking_exists = isset($_SESSION['pending_booking'])
-    && is_array($_SESSION['pending_booking']);
+    && is_array($_SESSION['pending_booking'])
+    && isset($_SESSION['pending_booking']['car_id']);
 
 // Redirect already authenticated users.
 if (isset($_SESSION['user_id'])) {
+
+    // Return customers to their pending booking.
     if (
-        $redirect === 'booking'
+        ($_SESSION['role'] ?? '') === 'customer'
+        && $redirect === 'booking'
         && $pending_booking_exists
-        && isset($_SESSION['pending_booking']['car_id'])
     ) {
         $car_id = (int) $_SESSION['pending_booking']['car_id'];
+
         header("Location: booking.php?id=" . $car_id);
         exit;
     }
 
-    header("Location: index.php");
-    exit;
+    // Redirect according to user role.
+    if (($_SESSION['role'] ?? '') === 'admin') {
+
+        header("Location: ../admin/dashboard.php");
+        exit;
+
+    } elseif (($_SESSION['role'] ?? '') === 'customer') {
+
+        header("Location: ../customer/dashboard.php");
+        exit;
+    }
 }
 
 // Process login form.
@@ -85,9 +102,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['email'] = $user['email'];
             $_SESSION['role'] = $user['role'];
 
-            // Return to the pending booking if one exists.
+            // Return customer to the pending booking.
+            // This must come before the dashboard redirect.
             if (
-                $redirect === 'booking'
+                $user['role'] === 'customer'
+                && $redirect === 'booking'
                 && isset($_SESSION['pending_booking']['car_id'])
             ) {
                 $car_id = (int) $_SESSION['pending_booking']['car_id'];
@@ -96,9 +115,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
 
-            // Default destination.
-            header("Location: index.php");
-            exit;
+            // Redirect according to user role.
+            if ($user['role'] === 'admin') {
+
+                header("Location: ../admin/dashboard.php");
+                exit;
+
+            } elseif ($user['role'] === 'customer') {
+
+                header("Location: ../customer/dashboard.php");
+                exit;
+
+            } else {
+
+                // Reject unsupported account roles.
+                session_unset();
+                session_destroy();
+
+                header("Location: login.php");
+                exit;
+            }
         }
     }
 }
@@ -196,7 +232,8 @@ function e($value)
           <input
             type="hidden"
             name="redirect"
-            value="<?php echo e($redirect); ?>">
+            value="<?php echo e($redirect); ?>"
+          >
 
           <div class="form-group">
             <label for="login-email">Email Address</label>
@@ -297,7 +334,6 @@ function e($value)
             </li>
           </ul>
         </div>
-
       </div>
 
       <div class="footer-bottom">

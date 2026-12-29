@@ -4,23 +4,47 @@ session_start();
 
 require_once __DIR__ . "/../../config/database.php";
 
-$redirect = $_POST['redirect'] ?? $_GET['redirect'] ?? '';
+// Get the redirect value.
+$redirect = !empty($_POST['redirect'])
+    ? $_POST['redirect']
+    : ($_GET['redirect'] ?? '');
+
 $error_message = '';
 
-$pending_booking_exists = isset($_SESSION['pending_booking'])
-    && is_array($_SESSION['pending_booking'])
-    && isset($_SESSION['pending_booking']['car_id']);
+// Check whether a valid pending booking exists.
+$pending_booking_exists =
+    isset($_SESSION['pending_booking']) &&
+    is_array($_SESSION['pending_booking']) &&
+    isset($_SESSION['pending_booking']['car_id']) &&
+    (int) $_SESSION['pending_booking']['car_id'] > 0;
+
+// If a pending booking exists, recognize the booking flow
+// even when the redirect parameter is missing.
+if ($pending_booking_exists) {
+    $redirect = 'booking';
+}
 
 // Redirect users who are already logged in.
 if (isset($_SESSION['user_id'])) {
-    if ($redirect === 'booking' && $pending_booking_exists) {
+
+    if (
+        ($_SESSION['role'] ?? '') === 'customer' &&
+        $pending_booking_exists
+    ) {
         $car_id = (int) $_SESSION['pending_booking']['car_id'];
+
         header("Location: booking.php?id=" . $car_id);
         exit;
     }
 
-    header("Location: index.php");
-    exit;
+    if (($_SESSION['role'] ?? '') === 'admin') {
+        header("Location: ../admin/dashboard.php");
+        exit;
+
+    } elseif (($_SESSION['role'] ?? '') === 'customer') {
+        header("Location: ../customer/dashboard.php");
+        exit;
+    }
 }
 
 // Process the registration form.
@@ -60,6 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Check whether the email already exists.
         $check_sql = "SELECT user_id FROM users WHERE email = ? LIMIT 1";
+
         $check_stmt = $conn->prepare($check_sql);
 
         if (!$check_stmt) {
@@ -75,12 +100,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $check_stmt->close();
 
         if ($existing_user) {
+
             $error_message = "This email address is already registered.";
 
         } else {
 
             // Securely hash the password.
-            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            $hashed_password = password_hash(
+                $password,
+                PASSWORD_DEFAULT
+            );
 
             // Insert the new customer into the database.
             $insert_sql = "INSERT INTO users
@@ -115,21 +144,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $insert_stmt->close();
 
-                // Return to the pending booking if one exists.
+                // Check the pending booking again after registration.
                 if (
-                    $redirect === 'booking' &&
-                    isset($_SESSION['pending_booking']['car_id'])
+                    isset($_SESSION['pending_booking']) &&
+                    is_array($_SESSION['pending_booking']) &&
+                    isset($_SESSION['pending_booking']['car_id']) &&
+                    (int) $_SESSION['pending_booking']['car_id'] > 0
                 ) {
+
                     $car_id = (int) $_SESSION['pending_booking']['car_id'];
 
                     header("Location: booking.php?id=" . $car_id);
                     exit;
                 }
 
-                header("Location: index.php");
+                // No pending booking: open the customer dashboard.
+                header("Location: ../customer/dashboard.php");
                 exit;
 
             } else {
+
                 if ($insert_stmt->errno === 1062) {
                     $error_message = "This email address is already registered.";
                 } else {
@@ -143,10 +177,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Escape output before displaying it in HTML.
-function e($value) {
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+function e($value)
+{
+    return htmlspecialchars(
+        (string) $value,
+        ENT_QUOTES,
+        'UTF-8'
+    );
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -210,7 +250,7 @@ function e($value) {
         <h1>Create Your Account</h1>
         <p class="signup-subtitle">Register today and make your next journey easier.</p>
 
-        <?php if ($redirect === 'booking' && $pending_booking_exists): ?>
+       <?php if ($pending_booking_exists): ?>
         <div id="pending-booking-notice" class="alert-box alert-info">
           <i class="fa-solid fa-car"></i>
           <p id="pending-booking-text">
@@ -294,7 +334,11 @@ function e($value) {
 
         <p class="signin-text">
           Already have an account?
-          <a href="login.php" class="signin-link">Sign in</a>
+          <a
+    href="login.php<?php echo $pending_booking_exists ? '?redirect=booking' : ''; ?>"
+    class="signin-link">
+    Sign in
+</a>
         </p>
       </div>
     </div>

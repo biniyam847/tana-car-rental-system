@@ -1,0 +1,931 @@
+
+/*  GENERAL STYLES*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/*  DASHBOARD SIDEBAR */
+
+.dashboard-sidebar {
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+
+    display: flex;
+    flex-direction: column;
+
+    position: sticky;
+    top: 0;
+}
+
+.sidebar-header {
+    height: 85px;
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.sidebar-brand img {
+    width: 160px;
+    height: auto;
+    object-fit: contain;
+}
+
+.sidebar-close {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 22px;
+    color: #334155;
+}
+
+.sidebar-navigation {
+    padding: 25px 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 15px;
+    border-radius: 7px;
+
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.sidebar-link i {
+    width: 20px;
+    font-size: 17px;
+}
+
+.sidebar-link:hover {
+    background-color: #f1f5f9;
+    color: #2563eb;
+}
+
+.sidebar-link.active {
+    background-color: #eff6ff;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.logout-link:hover {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+
+/* SIDEBAR OVERLAY */
+
+.sidebar-overlay {
+    display: none;
+}
+
+
+/*  MAIN DASHBOARD CONTENT*/
+
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* . DASHBOARD HEADER*/
+
+.dashboard-header {
+    height: 85px;
+    min-height: 85px;
+    padding: 0 35px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.profile-dropdown {
+    position: relative;
+}
+
+
+/* 6. PROFILE BUTTON - STITCH STYLE */
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 9px 13px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.profile-button:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.profile-avatar {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+    background-color: #eff6ff;
+    color: #2563eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+}
+
+.profile-button .fa-chevron-down {
+    font-size: 11px;
+    color: #64748b;
+    transition: transform 0.2s ease;
+}
+
+
+/* 7. PROFILE DROPDOWN MENU*/
+
+.profile-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 200px;
+    padding: 8px;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+
+    z-index: 1100;
+}
+
+/* Keep dropdown hidden when page first loads */
+
+.profile-menu[hidden] {
+    display: none !important;
+}
+
+.profile-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 11px 12px;
+    border-radius: 8px;
+
+    color: #475569;
+    font-size: 14px;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.profile-menu a i {
+    width: 18px;
+    font-size: 15px;
+    color: #64748b;
+}
+
+.profile-menu a:hover {
+    background-color: #f1f5f9;
+    color: #2563eb;
+}
+
+.profile-menu a:hover i {
+    color: #2563eb;
+}
+
+
+/* =========================================
+   8. SIDEBAR TOGGLE BUTTON
+========================================= */
+
+.sidebar-toggle {
+    display: none;
+    border: none;
+    background: none;
+    color: #334155;
+    font-size: 21px;
+}
+
+
+/* =========================================
+   9. DASHBOARD MAIN AREA
+========================================= */
+
+.dashboard-main {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+
+    padding: 35px;
+}
+
+
+/* WELCOME SECTION */
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.welcome-text h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #0f172a;
+
+    margin-bottom: 9px;
+}
+
+.welcome-text p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/*  BUTTONS*/
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 11px 18px;
+
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-outline {
+    background-color: #ffffff;
+    color: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-outline:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+
+/*  BOOKING STATISTICS*/
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+
+    border-radius: 9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+.total-icon {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+.active-icon {
+    background-color: #fff7ed;
+    color: #ea580c;
+}
+
+.completed-icon {
+    background-color: #ecfdf5;
+    color: #059669;
+}
+
+.cancelled-icon {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+.stat-info p {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 7px;
+}
+
+.stat-info h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 25px;
+    color: #0f172a;
+}
+
+
+/*  DASHBOARD SECTIONS*/
+
+.dashboard-section {
+    margin-bottom: 35px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 19px;
+    color: #0f172a;
+
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.text-link:hover {
+    color: #1d4ed8;
+}
+
+.text-link i {
+    font-size: 12px;
+}
+
+
+/* 14. RECENT BOOKINGS TABLE*/
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.bookings-table th {
+    background-color: #f8fafc;
+
+    padding: 15px;
+    text-align: left;
+
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.bookings-table td {
+    padding: 17px 15px;
+
+    color: #475569;
+    font-size: 12px;
+
+    border-bottom: 1px solid #f1f5f9;
+    white-space: nowrap;
+}
+
+.bookings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.bookings-table tbody tr:hover {
+    background-color: #fafcff;
+}
+
+.bookings-table td strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.view-details-link {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.view-details-link:hover {
+    text-decoration: underline;
+}
+
+
+/* 15. BOOKING STATUS*/
+
+.status-badge {
+    display: inline-block;
+
+    padding: 6px 10px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-badge.confirmed {
+    background-color: #ecfdf5;
+    color: #059669;
+}
+
+.status-badge.pending {
+    background-color: #fff7ed;
+    color: #ea580c;
+}
+
+.status-badge.completed {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+.status-badge.cancelled {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+.empty-message {
+    padding: 25px !important;
+    text-align: center;
+    color: #64748b !important;
+    line-height: 1.7;
+}
+
+.empty-message a {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+
+/* 16. AVAILABLE CARS GRID*/
+
+.dashboard-cars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dashboard-car-card {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    transition: 0.3s;
+}
+
+.dashboard-car-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+
+/* CAR IMAGE */
+
+.dashboard-car-image {
+    height: 190px;
+    position: relative;
+
+    background-color: #f1f5f9;
+}
+
+.dashboard-car-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+}
+
+.car-category {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    padding: 6px 10px;
+
+    background-color: #ffffff;
+    color: #334155;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.car-wishlist-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ffffff;
+    color: #64748b;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.car-wishlist-btn:hover {
+    color: #dc2626;
+}
+
+
+/*  CAR INFORMATION*/
+
+.dashboard-car-info {
+    padding: 17px;
+}
+
+.dashboard-car-info h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    color: #0f172a;
+
+    margin-bottom: 15px;
+}
+
+.dashboard-car-specs {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 18px;
+}
+
+.dashboard-car-specs span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #64748b;
+    font-size: 11px;
+}
+
+.dashboard-car-specs i {
+    color: #2563eb;
+    font-size: 12px;
+}
+
+
+/* 19. CAR PRICE AND ACTION*/
+
+.dashboard-car-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.dashboard-car-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.dashboard-car-price strong {
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.dashboard-car-price span {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.dashboard-car-footer .btn {
+    padding: 9px 12px;
+    font-size: 11px;
+}
+
+
+/* 20. DASHBOARD FOOTER*/
+
+.dashboard-footer {
+    margin-top: auto;
+
+    padding: 20px 35px;
+
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+
+    text-align: center;
+}
+
+.dashboard-footer p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+
+/* 21. TABLET RESPONSIVE DESIGN*/
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-cars-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* 22. MOBILE RESPONSIVE DESIGN*/
+
+@media (max-width: 768px) {
+
+    .dashboard-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 250px;
+        height: 100vh;
+
+        z-index: 1000;
+
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .dashboard-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-close {
+        display: block;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+
+        background-color: rgba(15, 23, 42, 0.5);
+
+        z-index: 999;
+    }
+
+    .sidebar-overlay.visible {
+        display: block;
+    }
+
+    .sidebar-toggle {
+        display: block;
+    }
+
+    .dashboard-header {
+        height: 70px;
+        min-height: 70px;
+        padding: 0 20px;
+
+        justify-content: space-between;
+    }
+
+    .dashboard-main {
+        padding: 25px 20px;
+    }
+
+    .welcome-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome-text h1 {
+        font-size: 21px;
+    }
+
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 17px;
+    }
+
+    .stat-info h2 {
+        font-size: 21px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-footer {
+        padding: 18px 20px;
+    }
+
+}
+
+
+/* 23. SMALL MOBILE RESPONSIVE DESIGN*/
+
+@media (max-width: 480px) {
+
+    .dashboard-main {
+        padding: 20px 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .dashboard-cars-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-car-image {
+        height: 210px;
+    }
+
+    .profile-button span {
+        display: none;
+    }
+
+    .dashboard-header {
+        padding: 0 15px;
+    }
+
+    .welcome-text h1 {
+        font-size: 19px;
+    }
+
+    .welcome-text p {
+        font-size: 12px;
+    }
+
+}
