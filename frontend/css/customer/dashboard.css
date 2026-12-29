@@ -1,295 +1,3 @@
-
-/*  GENERAL STYLES*/
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Inter', sans-serif;
-    background-color: #f8fafc;
-    color: #1e293b;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button {
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.dashboard-layout {
-    display: flex;
-    min-height: 100vh;
-}
-
-
-/*  DASHBOARD SIDEBAR */
-
-.dashboard-sidebar {
-    width: 250px;
-    min-width: 250px;
-    height: 100vh;
-
-    background-color: #ffffff;
-    border-right: 1px solid #e2e8f0;
-
-    display: flex;
-    flex-direction: column;
-
-    position: sticky;
-    top: 0;
-}
-
-.sidebar-header {
-    height: 85px;
-    padding: 20px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.sidebar-brand img {
-    width: 160px;
-    height: auto;
-    object-fit: contain;
-}
-
-.sidebar-close {
-    display: none;
-    border: none;
-    background: none;
-    font-size: 22px;
-    color: #334155;
-}
-
-.sidebar-navigation {
-    padding: 25px 15px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.sidebar-link {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-
-    padding: 13px 15px;
-    border-radius: 7px;
-
-    color: #64748b;
-    font-size: 14px;
-    font-weight: 500;
-
-    transition: 0.3s;
-}
-
-.sidebar-link i {
-    width: 20px;
-    font-size: 17px;
-}
-
-.sidebar-link:hover {
-    background-color: #f1f5f9;
-    color: #2563eb;
-}
-
-.sidebar-link.active {
-    background-color: #eff6ff;
-    color: #2563eb;
-    font-weight: 600;
-}
-
-.sidebar-bottom {
-    margin-top: auto;
-    padding: 15px;
-    border-top: 1px solid #e2e8f0;
-}
-
-.logout-link:hover {
-    background-color: #fef2f2;
-    color: #dc2626;
-}
-
-
-/* SIDEBAR OVERLAY */
-
-.sidebar-overlay {
-    display: none;
-}
-
-
-/*  MAIN DASHBOARD CONTENT*/
-
-.dashboard-content {
-    flex: 1;
-    min-width: 0;
-
-    display: flex;
-    flex-direction: column;
-}
-
-
-/* . DASHBOARD HEADER*/
-
-.dashboard-header {
-    height: 85px;
-    min-height: 85px;
-    padding: 0 35px;
-
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-}
-
-.header-right {
-    display: flex;
-    align-items: center;
-}
-
-.profile-dropdown {
-    position: relative;
-}
-
-
-/* 6. PROFILE BUTTON - STITCH STYLE */
-
-.profile-button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    padding: 9px 13px;
-
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 22px;
-
-    color: #334155;
-    font-size: 14px;
-    font-weight: 600;
-
-    transition: background-color 0.2s ease,
-                border-color 0.2s ease;
-}
-
-.profile-button:hover {
-    background-color: #f8fafc;
-    border-color: #cbd5e1;
-}
-
-.profile-avatar {
-    width: 32px;
-    height: 32px;
-
-    border-radius: 50%;
-    background-color: #eff6ff;
-    color: #2563eb;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 14px;
-}
-
-.profile-button .fa-chevron-down {
-    font-size: 11px;
-    color: #64748b;
-    transition: transform 0.2s ease;
-}
-
-
-/* 7. PROFILE DROPDOWN MENU*/
-
-.profile-menu {
-    position: absolute;
-    top: calc(100% + 12px);
-    right: 0;
-
-    width: 200px;
-    padding: 8px;
-
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
-
-    z-index: 1100;
-}
-
-/* Keep dropdown hidden when page first loads */
-
-.profile-menu[hidden] {
-    display: none !important;
-}
-
-.profile-menu a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 11px 12px;
-    border-radius: 8px;
-
-    color: #475569;
-    font-size: 14px;
-
-    transition: background-color 0.2s ease,
-                color 0.2s ease;
-}
-
-.profile-menu a i {
-    width: 18px;
-    font-size: 15px;
-    color: #64748b;
-}
-
-.profile-menu a:hover {
-    background-color: #f1f5f9;
-    color: #2563eb;
-}
-
-.profile-menu a:hover i {
-    color: #2563eb;
-}
-
-
-/* =========================================
-   8. SIDEBAR TOGGLE BUTTON
-========================================= */
-
-.sidebar-toggle {
-    display: none;
-    border: none;
-    background: none;
-    color: #334155;
-    font-size: 21px;
-}
-
-
-/* =========================================
-   9. DASHBOARD MAIN AREA
-========================================= */
-
 .dashboard-main {
     width: 100%;
     max-width: 1500px;
@@ -299,7 +7,7 @@ button {
 }
 
 
-/* WELCOME SECTION */
+/* WELCOME SECTION*/
 
 .welcome-section {
     display: flex;
@@ -326,7 +34,7 @@ button {
 }
 
 
-/*  BUTTONS*/
+/* BUTTONS*/
 
 .btn {
     display: inline-flex;
@@ -365,7 +73,7 @@ button {
 }
 
 
-/*  BOOKING STATISTICS*/
+/* BOOKING STATISTICS*/
 
 .stats-grid {
     display: grid;
@@ -441,7 +149,7 @@ button {
 }
 
 
-/*  DASHBOARD SECTIONS*/
+/* DASHBOARD SECTIONS*/
 
 .dashboard-section {
     margin-bottom: 35px;
@@ -491,7 +199,7 @@ button {
 }
 
 
-/* 14. RECENT BOOKINGS TABLE*/
+/* RECENT BOOKINGS TABLE*/
 
 .table-container {
     width: 100%;
@@ -556,7 +264,7 @@ button {
 }
 
 
-/* 15. BOOKING STATUS*/
+/* BOOKING STATUS*/
 
 .status-badge {
     display: inline-block;
@@ -601,7 +309,9 @@ button {
 }
 
 
-/* 16. AVAILABLE CARS GRID*/
+/* =========================================
+   8. AVAILABLE CARS GRID
+========================================= */
 
 .dashboard-cars-grid {
     display: grid;
@@ -626,7 +336,7 @@ button {
 }
 
 
-/* CAR IMAGE */
+/* Car image */
 
 .dashboard-car-image {
     height: 190px;
@@ -687,7 +397,7 @@ button {
 }
 
 
-/*  CAR INFORMATION*/
+/* Car information */
 
 .dashboard-car-info {
     padding: 17px;
@@ -724,7 +434,7 @@ button {
 }
 
 
-/* 19. CAR PRICE AND ACTION*/
+/* Car price and action */
 
 .dashboard-car-footer {
     display: flex;
@@ -758,26 +468,7 @@ button {
 }
 
 
-/* 20. DASHBOARD FOOTER*/
-
-.dashboard-footer {
-    margin-top: auto;
-
-    padding: 20px 35px;
-
-    background-color: #ffffff;
-    border-top: 1px solid #e2e8f0;
-
-    text-align: center;
-}
-
-.dashboard-footer p {
-    color: #94a3b8;
-    font-size: 12px;
-}
-
-
-/* 21. TABLET RESPONSIVE DESIGN*/
+/*TABLET RESPONSIVE DESIGN*/
 
 @media (max-width: 1100px) {
 
@@ -788,60 +479,12 @@ button {
     .dashboard-cars-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 
-/* 22. MOBILE RESPONSIVE DESIGN*/
+/*MOBILE RESPONSIVE DESIGN*/
 
 @media (max-width: 768px) {
-
-    .dashboard-sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-
-        width: 250px;
-        height: 100vh;
-
-        z-index: 1000;
-
-        transform: translateX(-100%);
-        transition: transform 0.3s ease;
-    }
-
-    .dashboard-sidebar.open {
-        transform: translateX(0);
-    }
-
-    .sidebar-close {
-        display: block;
-    }
-
-    .sidebar-overlay {
-        position: fixed;
-        inset: 0;
-
-        background-color: rgba(15, 23, 42, 0.5);
-
-        z-index: 999;
-    }
-
-    .sidebar-overlay.visible {
-        display: block;
-    }
-
-    .sidebar-toggle {
-        display: block;
-    }
-
-    .dashboard-header {
-        height: 70px;
-        min-height: 70px;
-        padding: 0 20px;
-
-        justify-content: space-between;
-    }
 
     .dashboard-main {
         padding: 25px 20px;
@@ -880,15 +523,12 @@ button {
         align-items: flex-start;
         flex-direction: column;
     }
-
-    .dashboard-footer {
-        padding: 18px 20px;
-    }
-
 }
 
 
-/* 23. SMALL MOBILE RESPONSIVE DESIGN*/
+/* =========================================
+   11. SMALL MOBILE RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 480px) {
 
@@ -912,14 +552,6 @@ button {
         height: 210px;
     }
 
-    .profile-button span {
-        display: none;
-    }
-
-    .dashboard-header {
-        padding: 0 15px;
-    }
-
     .welcome-text h1 {
         font-size: 19px;
     }
@@ -927,5 +559,4 @@ button {
     .welcome-text p {
         font-size: 12px;
     }
-
 }

@@ -1,26 +1,52 @@
+
 // Get sidebar elements
 const sidebar = document.getElementById('dashboard-sidebar');
 const sidebarToggle = document.getElementById('sidebar-toggle');
 const sidebarClose = document.getElementById('sidebar-close');
 const sidebarOverlay = document.getElementById('sidebar-overlay');
 
+// Get profile elements
+const profileButton = document.getElementById('profile-button');
+const profileMenu = document.getElementById('profile-menu');
+
 // Open sidebar
-if (sidebarToggle) {
-    sidebarToggle.addEventListener('click', function () {
+function openSidebar() {
 
-        sidebar.classList.add('open');
+    if (!sidebar || !sidebarOverlay) {
+        return;
+    }
 
-        sidebarOverlay.classList.add('visible');
+    sidebar.classList.add('active');
+    sidebarOverlay.classList.add('active');
+    document.body.classList.add('sidebar-open');
 
-    });
 }
 
 // Close sidebar
 function closeSidebar() {
 
-    sidebar.classList.remove('open');
+    if (!sidebar || !sidebarOverlay) {
+        return;
+    }
 
-    sidebarOverlay.classList.remove('visible');
+    sidebar.classList.remove('active');
+    sidebarOverlay.classList.remove('active');
+    document.body.classList.remove('sidebar-open');
+
+}
+
+// Toggle sidebar
+if (sidebarToggle) {
+
+    sidebarToggle.addEventListener('click', function () {
+
+        if (sidebar && sidebar.classList.contains('active')) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+
+    });
 
 }
 
@@ -29,7 +55,7 @@ if (sidebarClose) {
     sidebarClose.addEventListener('click', closeSidebar);
 }
 
-// Close sidebar by clicking outside
+// Close sidebar by clicking overlay
 if (sidebarOverlay) {
     sidebarOverlay.addEventListener('click', closeSidebar);
 }
@@ -50,14 +76,13 @@ sidebarLinks.forEach(function (link) {
 });
 
 
-// Get profile elements
-const profileButton = document.getElementById('profile-button');
-const profileMenu = document.getElementById('profile-menu');
-
-// Open and close profile dropdown
+// Profile dropdown
 if (profileButton && profileMenu) {
 
-    profileButton.addEventListener('click', function () {
+    // Open and close profile dropdown
+    profileButton.addEventListener('click', function (event) {
+
+        event.stopPropagation();
 
         profileMenu.hidden = !profileMenu.hidden;
 
@@ -77,22 +102,39 @@ if (profileButton && profileMenu) {
 
     });
 
+    // Close dropdown after clicking a menu link
+    profileMenu.querySelectorAll('a').forEach(function (link) {
+
+        link.addEventListener('click', function () {
+            profileMenu.hidden = true;
+        });
+
+    });
+
 }
-// 3. CLOSE MENUS WITH ESCAPE KEY
+
+
+// Close menus with Escape key
 document.addEventListener('keydown', function (event) {
 
     if (event.key === 'Escape') {
 
-        // Close sidebar
-        if (sidebar) {
-            closeSidebar();
-        }
+        closeSidebar();
 
-        // Close profile dropdown
         if (profileMenu) {
             profileMenu.hidden = true;
         }
 
+    }
+
+});
+
+
+// Close sidebar when resizing to desktop
+window.addEventListener('resize', function () {
+
+    if (window.innerWidth > 768) {
+        closeSidebar();
     }
 
 });

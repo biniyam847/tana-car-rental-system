@@ -115,8 +115,8 @@ if ($carResult) {
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <link rel="stylesheet" href="../css/customer/dashboard.css">
-    
+<link rel="stylesheet" href="../css/customer/customer-layout.css">
+<link rel="stylesheet" href="../css/customer/dashboard.css">    
 </head>
 
 <body>
