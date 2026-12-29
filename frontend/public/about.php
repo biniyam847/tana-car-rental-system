@@ -18,15 +18,15 @@
       </a>
 
       <nav class="main-nav">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="cars.html" class="nav-link">Our Cars</a>
-        <a href="about.html" class="nav-link active">About Us</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="index.php" class="nav-link">Home</a>
+        <a href="cars.php" class="nav-link">Our Cars</a>
+        <a href="about.php" class="nav-link active">About Us</a>
+        <a href="contact.php " class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="login.html" class="btn btn-ghost">Login</a>
-        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        <a href="login.php" class="btn btn-ghost">Login</a>
+        <a href="signup.php" class="btn btn-primary">Sign Up</a>
       </div>
 
       <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle">
@@ -36,14 +36,14 @@
 
     <div id="mobile-nav" class="mobile-nav">
       <nav class="mobile-nav-links">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="cars.html" class="nav-link">Our Cars</a>
-        <a href="about.html" class="nav-link active">About Us</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="index.php" class="nav-link">Home</a>
+        <a href="cars.php" class="nav-link">Our Cars</a>
+        <a href="about.php" class="nav-link active">About Us</a>
+        <a href="contact.php" class="nav-link">Contact</a>
       </nav>
       <div class="mobile-nav-actions">
-        <a href="login.html" class="btn btn-ghost">Login</a>
-        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        <a href="login.php" class="btn btn-ghost">Login</a>
+        <a href="signup.php" class="btn btn-primary">Sign Up</a>
       </div>
     </div>
   </header>
@@ -146,7 +146,7 @@
             <h2>Ready to Find Your Perfect Ride?</h2>
             <p>Explore our vehicles and discover a better way to travel.</p>
           </div>
-          <a href="cars.html" class="btn btn-primary btn-lg">
+          <a href="cars.php" class="btn btn-primary btn-lg">
             <span>Explore Our Cars</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
@@ -160,7 +160,7 @@
       <div class="footer-grid">
 
         <div class="footer-company">
-          <a href="index.html" class="footer-brand">
+          <a href="index.php" class="footer-brand">
             <span class="footer-logo">
               <i class="fa-solid fa-car-side"></i>
             </span>
@@ -180,10 +180,10 @@
         <div class="footer-links">
           <h3>Quick Links</h3>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="cars.html">Our Cars</a></li>
-            <li><a href="#top">About Us</a></li>
-            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="cars.php">Our Cars</a></li>
+            <li><a href="about.php">About Us</a></li>
+            <li><a href="contact.php">Contact Us</a></li>
           </ul>
         </div>
 

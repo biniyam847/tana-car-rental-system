@@ -382,8 +382,8 @@ if ($should_calculate) {
             <nav class="main-nav">
                 <a href="index.php" class="nav-link">Home</a>
                 <a href="cars.php" class="nav-link active">Our Cars</a>
-                <a href="about.html" class="nav-link">About Us</a>
-                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="about.php" class="nav-link">About Us</a>
+                <a href="contact.php" class="nav-link">Contact</a>
             </nav>
 
             <div class="header-actions">
@@ -404,8 +404,8 @@ if ($should_calculate) {
             <nav class="mobile-nav-links">
                 <a href="index.php" class="nav-link">Home</a>
                 <a href="cars.php" class="nav-link active">Our Cars</a>
-                <a href="about.html" class="nav-link">About Us</a>
-                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="about.php" class="nav-link">About Us</a>
+                <a href="contact.php" class="nav-link">Contact</a>
             </nav>
 
             <div class="mobile-nav-actions">
@@ -1050,11 +1050,11 @@ if ($should_calculate) {
                         </li>
 
                         <li>
-                            <a href="about.html">About Us</a>
+                            <a href="about.php">About Us</a>
                         </li>
 
                         <li>
-                            <a href="contact.html">Contact Us</a>
+                            <a href="contact.php">Contact Us</a>
                         </li>
 
                     </ul>

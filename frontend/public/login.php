@@ -132,12 +132,12 @@ function e($value)
       <nav class="main-nav">
         <a href="index.php" class="nav-link">Home</a>
         <a href="cars.php" class="nav-link">Our Cars</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="about.php" class="nav-link">About Us</a>
+        <a href="contact.php" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="signup.html" class="btn btn-primary">Register</a>
+        <a href="signup.php" class="btn btn-primary">Register</a>
       </div>
 
       <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle">
@@ -149,11 +149,11 @@ function e($value)
       <nav class="mobile-nav-links">
         <a href="index.php" class="nav-link">Home</a>
         <a href="cars.php" class="nav-link">Our Cars</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="about.php" class="nav-link">About Us</a>
+        <a href="contact.php" class="nav-link">Contact</a>
       </nav>
       <div class="mobile-nav-actions">
-        <a href="signup.html" class="btn btn-primary">Register</a>
+        <a href="signup.php" class="btn btn-primary">Register</a>
       </div>
     </div>
   </header>
@@ -241,7 +241,7 @@ function e($value)
 
         <p class="auth-switch-text">
           Don't have an account?
-          <a href="signup.html" class="auth-switch-link">Register now</a>
+          <a href="signup.php" class="auth-switch-link">Register now</a>
         </p>
       </div>
     </div>
@@ -275,8 +275,8 @@ function e($value)
           <ul>
             <li><a href="index.php">Home</a></li>
             <li><a href="cars.php">Our Cars</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="about.php">About Us</a></li>
+            <li><a href="contact.php">Contact Us</a></li>
           </ul>
         </div>
 

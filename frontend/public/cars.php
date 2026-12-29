@@ -164,12 +164,12 @@ function buildPageUrl($page) {
       <nav class="main-nav">
         <a href="index.php" class="nav-link">Home</a>
         <a href="cars.php" class="nav-link active">Our Cars</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="about.php" class="nav-link">About Us</a>
+        <a href="contact.php" class="nav-link">Contact</a>
       </nav>
       <div class="header-actions">
-        <a href="login.html" class="btn btn-ghost">Login</a>
-        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        <a href="login.php" class="btn btn-ghost">Login</a>
+        <a href="signup.php" class="btn btn-primary">Sign Up</a>
       </div>
       <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle">
         <i class="fa-solid fa-bars"></i>
@@ -179,12 +179,12 @@ function buildPageUrl($page) {
       <nav class="mobile-nav-links">
         <a href="index.php" class="nav-link">Home</a>
         <a href="cars.php" class="nav-link active">Our Cars</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="about.php" class="nav-link">About Us</a>
+        <a href="contact.php" class="nav-link">Contact</a>
       </nav>
       <div class="mobile-nav-actions">
-        <a href="login.html" class="btn btn-ghost">Login</a>
-        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        <a href="login.php" class="btn btn-ghost">Login</a>
+        <a href="signup.php" class="btn btn-primary">Sign Up</a>
       </div>
     </div>
   </header>
@@ -461,8 +461,8 @@ function buildPageUrl($page) {
           <ul>
             <li><a href="index.php">Home</a></li>
             <li><a href="cars.php">Our Cars</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.php">About Us</a></li>
+            <li><a href="contact.php">Contact Us</a></li>
           </ul>
         </div>
         <div class="footer-contact">
