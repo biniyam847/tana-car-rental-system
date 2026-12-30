@@ -757,6 +757,31 @@ select {
 .car-card.hidden {
   display: none;
 }
+/* =========================================
+   WISHLIST HEART
+========================================= */
+
+.wishlist-btn {
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.wishlist-btn.saved,
+.wishlist-btn.saved i {
+    color: #e53945 !important;
+}
+
+.wishlist-btn:hover,
+.wishlist-btn:hover i {
+    color: #e53945;
+}
+
+.wishlist-btn:active {
+    transform: scale(0.9);
+}
+
+.wishlist-btn:disabled {
+    cursor: wait;
+}
 
 @media (max-width: 1024px) {
   .search-form,

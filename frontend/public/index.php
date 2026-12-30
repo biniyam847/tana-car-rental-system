@@ -1,6 +1,68 @@
+
 <?php
+
+session_start();
+
 // Connect to the database
 require_once __DIR__ . '/../../config/database.php';
+
+/* WISHLIST SETUP */
+
+$isCustomerLoggedIn = false;
+$userId = 0;
+$savedCarIds = [];
+
+// Create CSRF token
+if (empty($_SESSION['wishlist_token'])) {
+    $_SESSION['wishlist_token'] = bin2hex(random_bytes(32));
+}
+
+$wishlistToken = $_SESSION['wishlist_token'];
+
+// Check whether the customer is logged in
+if (isset($_SESSION['user_id'])) {
+
+    $userId = (int) $_SESSION['user_id'];
+
+    $userSql = "SELECT user_id FROM users
+                WHERE user_id = ?
+                AND role = 'customer'
+                AND status = 'active'";
+
+    $userStmt = $conn->prepare($userSql);
+    $userStmt->bind_param("i", $userId);
+    $userStmt->execute();
+
+    $userResult = $userStmt->get_result();
+
+    if ($userResult->num_rows > 0) {
+        $isCustomerLoggedIn = true;
+    }
+
+    $userStmt->close();
+}
+
+// Get customer's saved cars
+if ($isCustomerLoggedIn) {
+
+    $wishlistSql = "SELECT car_id
+                    FROM wishlists
+                    WHERE user_id = ?";
+
+    $wishlistStmt = $conn->prepare($wishlistSql);
+    $wishlistStmt->bind_param("i", $userId);
+    $wishlistStmt->execute();
+
+    $wishlistResult = $wishlistStmt->get_result();
+
+    while ($wishlistRow = $wishlistResult->fetch_assoc()) {
+        $savedCarIds[] = (int) $wishlistRow['car_id'];
+    }
+
+    $wishlistStmt->close();
+}
+
+/* GET FEATURED CARS */
 
 $sql = "SELECT cars.*, categories.category_name
         FROM cars
@@ -12,6 +74,7 @@ $result = $conn->query($sql);
 
 // Store featured cars
 $featuredCars = [];
+
 if ($result) {
     while ($row = $result->fetch_assoc()) {
         $featuredCars[] = $row;
@@ -25,12 +88,11 @@ function e($value) {
 
 // Get appropriate fuel icon
 function getFuelIcon($fuel) {
-    if (strtolower($fuel) === 'diesel') {
-        return 'fa-solid fa-gas-pump';
-    }
     return 'fa-solid fa-gas-pump';
 }
+
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -104,9 +166,21 @@ function getFuelIcon($fuel) {
             <?php foreach ($featuredCars as $car): ?>
               <?php
                 $carName = $car['brand'] . ' ' . $car['model'];
-                $imagePath = '../' . ltrim($car['image'], '/');
-                $isAvailable = strtolower($car['availability_status']) === 'available';
-                $categoryClass = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $car['category_name']));
+
+$imagePath = '../' . ltrim($car['image'], '/');
+
+$isAvailable = strtolower($car['availability_status']) === 'available';
+
+$categoryClass = strtolower(
+    preg_replace('/[^a-zA-Z0-9]+/', '-', $car['category_name'])
+);
+
+// Check whether this car is already in the wishlist
+$isSaved = in_array(
+    (int)$car['car_id'],
+    $savedCarIds,
+    true
+);
               ?>
               <article class="car-card <?= e($categoryClass) ?>">
                 <div class="car-image-box">
@@ -114,9 +188,40 @@ function getFuelIcon($fuel) {
                   <span class="badge <?= $isAvailable ? 'badge-available' : 'badge-rented' ?>">
                     <?= $isAvailable ? 'Available' : 'Rented' ?>
                   </span>
-                  <button type="button" class="wishlist-btn">
-                    <i class="fa-regular fa-heart"></i>
-                  </button>
+                  <form
+    method="POST"
+    action="cars.php"
+    class="wishlist-form"
+>
+
+    <input
+        type="hidden"
+        name="car_id"
+        value="<?php echo (int)$car['car_id']; ?>"
+    >
+
+    <input
+        type="hidden"
+        name="wishlist_token"
+        value="<?php echo e($wishlistToken); ?>"
+    >
+
+    <input
+        type="hidden"
+        name="toggle_wishlist"
+        value="1"
+    >
+
+    <button
+        type="submit"
+        class="wishlist-btn <?php echo $isSaved ? 'saved' : ''; ?>"
+    >
+
+        <i class="<?php echo $isSaved ? 'fa-solid' : 'fa-regular'; ?> fa-heart"></i>
+
+    </button>
+
+</form>
                 </div>
                 <div class="car-body">
                   <div class="car-info">
@@ -297,5 +402,6 @@ function getFuelIcon($fuel) {
   </footer>
 
   <script src="../js/script.js?v=2"></script>
+  <script src="../js/cars-wishlist.js"></script>
 </body>
 </html>
