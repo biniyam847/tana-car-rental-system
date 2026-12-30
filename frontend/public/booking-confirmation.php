@@ -508,7 +508,7 @@ if ($booking) {
                                 <div class="confirm-actions">
                                     <a
                                         id="view-my-bookings-btn"
-                                        href="my-bookings.php"
+                                         href="../customer/bookings.php"
                                         class="btn btn-primary btn-lg btn-full"
                                     >
                                         <i class="fa-solid fa-list-check"></i>
