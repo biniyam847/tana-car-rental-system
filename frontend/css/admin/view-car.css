@@ -1,0 +1,418 @@
+
+.vehicle-details-main {
+    max-width: 1400px;
+}
+
+.vehicle-details-main > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.vehicle-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-bottom: 25px;
+    color: #8992a5;
+    font-size: 13px;
+}
+
+.vehicle-breadcrumb a {
+    color: #64748b;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.vehicle-breadcrumb a:hover {
+    color: #2563eb;
+}
+
+.vehicle-breadcrumb i {
+    font-size: 10px;
+    color: #aab2c0;
+}
+
+.vehicle-breadcrumb span {
+    color: #26334a;
+    font-weight: 600;
+}
+
+.vehicle-page-heading {
+    margin-bottom: 24px;
+}
+
+.vehicle-page-heading h1 {
+    margin: 0 0 7px;
+    color: #172033;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.vehicle-page-heading p {
+    margin: 0;
+    color: #7b8496;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.vehicle-overview-card {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.4fr);
+    gap: 30px;
+    align-items: center;
+    padding: 25px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.vehicle-image-wrapper {
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    background: #f3f5f8;
+    border-radius: 9px;
+}
+
+.vehicle-main-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.vehicle-overview-information {
+    min-width: 0;
+}
+
+.vehicle-overview-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.vehicle-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.vehicle-overview-information h2 {
+    margin: 0 0 10px;
+    color: #172033;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.vehicle-model-year {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: #758096;
+    font-size: 14px;
+}
+
+.vehicle-overview-divider {
+    height: 1px;
+    margin: 24px 0;
+    background: #edf0f4;
+}
+
+.vehicle-overview-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.vehicle-overview-meta > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vehicle-overview-meta span {
+    color: #8992a5;
+    font-size: 12px;
+}
+
+.vehicle-overview-meta strong {
+    color: #253149;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.vehicle-overview-meta .overview-price {
+    color: #2563eb;
+    font-size: 17px;
+}
+
+.overview-price small {
+    color: #8791a3;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.status-available {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.status-rented {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.status-maintenance {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.status-default {
+    color: #475569;
+    background: #e2e8f0;
+}
+
+.vehicle-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.vehicle-detail-card {
+    min-width: 0;
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.vehicle-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.vehicle-card-icon {
+    display: flex;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    color: #2563eb;
+    background: #eff6ff;
+    border-radius: 9px;
+    font-size: 17px;
+}
+
+.vehicle-card-heading h2 {
+    margin: 0 0 5px;
+    color: #253149;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.vehicle-card-heading p {
+    margin: 0;
+    color: #8992a5;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.vehicle-information-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.vehicle-information-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 53px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f2f6;
+}
+
+.vehicle-information-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.vehicle-information-item span:first-child {
+    color: #7b8496;
+    font-size: 13px;
+}
+
+.vehicle-information-item strong {
+    color: #26334a;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.vehicle-information-item .rental-price {
+    color: #2563eb;
+}
+
+.rental-information-card {
+    grid-column: 1 / -1;
+}
+
+.description-card {
+    grid-column: 1 / -1;
+}
+
+.vehicle-description {
+    margin: 18px 0 0;
+    color: #657187;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.vehicle-page-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.back-to-fleet-button,
+.edit-vehicle-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 17px;
+    border-radius: 7px;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.back-to-fleet-button {
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #dce2eb;
+}
+
+.back-to-fleet-button:hover {
+    color: #1d4ed8;
+    background: #f8fafc;
+    border-color: #93b4f5;
+}
+
+.edit-vehicle-button {
+    color: #ffffff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+}
+
+.edit-vehicle-button:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+@media (max-width: 900px) {
+    .vehicle-overview-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .vehicle-image-wrapper {
+        height: 300px;
+    }
+}
+
+@media (max-width: 650px) {
+    .vehicle-details-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rental-information-card,
+    .description-card {
+        grid-column: auto;
+    }
+
+    .vehicle-overview-card {
+        padding: 17px;
+    }
+
+    .vehicle-detail-card {
+        padding: 18px;
+    }
+
+    .vehicle-image-wrapper {
+        height: 220px;
+    }
+
+    .vehicle-overview-information h2 {
+        font-size: 22px;
+    }
+
+    .vehicle-page-heading h1 {
+        font-size: 22px;
+    }
+
+    .vehicle-overview-meta {
+        gap: 12px;
+    }
+
+    .vehicle-information-item {
+        align-items: flex-start;
+    }
+
+    .vehicle-page-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .back-to-fleet-button,
+    .edit-vehicle-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .vehicle-overview-meta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .vehicle-overview-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
