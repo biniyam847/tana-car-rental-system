@@ -315,10 +315,10 @@ $registrationDate = !empty($car["created_at"])
                             <strong><?= e($car["brand"]) ?></strong>
                         </div>
 
-                        <div class="vehicle-information-item">
+                        <diguv class="vehicle-information-item">
                             <span>Model</span>
                             <strong><?= e($car["model"]) ?></strong>
-                        </div>
+                        </diguv>
                         <div class="vehicle-information-item">
     <span>Registration / Plate Number</span>
     <strong>
