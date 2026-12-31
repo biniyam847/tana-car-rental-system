@@ -1,0 +1,812 @@
+/* CUSTOMER DETAILS PAGE */
+.customer-details-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 26px;
+    width: 100%;
+    max-width: 1400px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 30px;
+}
+.customer-details-main > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+/* BREADCRUMB */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 11px;
+    color: #64748b;
+    font-size: 13px;
+}
+.breadcrumb a {
+    color: #64748b;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.breadcrumb a:hover {
+    color: #2563eb;
+}
+.breadcrumb i {
+    font-size: 10px;
+    color: #94a3b8;
+}
+.breadcrumb span {
+    color: #1e293b;
+    font-weight: 600;
+}
+/* PAGE HEADING */
+.customer-details-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.customer-details-heading-text h1 {
+    margin: 0 0 8px;
+    color: #0f172a;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.customer-details-heading-text p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.back-button:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+    background: #f8fafc;
+}
+.back-button i {
+    font-size: 12px;
+}
+/* FEEDBACK MESSAGE */
+.customer-feedback {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+.customer-feedback.success {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #15803d;
+}
+.customer-feedback.error {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #dc2626;
+}
+.customer-feedback > i {
+    font-size: 17px;
+}
+.feedback-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-left: auto;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.feedback-close:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+/* CUSTOMER PROFILE CARD */
+.customer-profile-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+.customer-profile-main {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+}
+.customer-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 26px;
+}
+.customer-profile-info {
+    min-width: 0;
+}
+.customer-name-status {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.customer-name-status h2 {
+    margin: 0;
+    color: #0f172a;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.customer-profile-info > p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+.customer-profile-info > p strong {
+    color: #475569;
+    font-weight: 600;
+}
+.customer-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.customer-status-badge .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+.customer-status-badge.active {
+    background: #dcfce7;
+    color: #15803d;
+}
+.customer-status-badge.active .status-dot {
+    background: #16a34a;
+}
+.customer-status-badge.inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+.customer-status-badge.inactive .status-dot {
+    background: #dc2626;
+}
+.customer-profile-action {
+    display: flex;
+    align-items: center;
+}
+.account-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.deactivate-button {
+    border-color: #fecaca;
+    background: #fff;
+    color: #dc2626;
+}
+.deactivate-button:hover {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+.activate-button {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #15803d;
+}
+.activate-button:hover {
+    border-color: #16a34a;
+    background: #dcfce7;
+}
+/* CUSTOMER INFORMATION */
+.customer-information-card {
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+.details-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+.details-section-heading h2 {
+    margin: 0 0 7px;
+    color: #0f172a;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+.details-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.customer-information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+.information-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+.information-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+.information-label i {
+    color: #2563eb;
+    font-size: 13px;
+}
+.information-item > strong {
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+/* BOOKING STATISTICS */
+.customer-booking-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+.customer-stat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.customer-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+}
+.customer-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 9px;
+    font-size: 17px;
+}
+.total-bookings-icon {
+    background: #eff6ff;
+    color: #2563eb;
+}
+.completed-bookings-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+.confirmed-bookings-icon {
+    background: #fef3c7;
+    color: #d97706;
+}
+.cancelled-bookings-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+.customer-stat-info {
+    min-width: 0;
+}
+.customer-stat-info p {
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+.customer-stat-info h3 {
+    margin: 0 0 7px;
+    color: #0f172a;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+.customer-stat-info > span {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+/* BOOKING HISTORY */
+.customer-booking-history {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+.customer-bookings-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+.customer-bookings-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    text-align: left;
+}
+.customer-bookings-table thead {
+    background: #f8fafc;
+}
+.customer-bookings-table th {
+    padding: 15px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+.customer-bookings-table td {
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.customer-bookings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.customer-bookings-table tbody tr:hover {
+    background: #fafcff;
+}
+.booking-reference {
+    color: #2563eb;
+    font-weight: 600;
+}
+.booking-vehicle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.booking-vehicle strong {
+    color: #1e293b;
+    font-size: 12px;
+}
+.booking-vehicle span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+.booking-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+.booking-status-badge.completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+.booking-status-badge.confirmed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+.booking-status-badge.pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+.booking-status-badge.cancelled {
+    background: #fee2e2;
+    color: #dc2626;
+}
+.booking-status-badge.rejected {
+    background: #f1f5f9;
+    color: #475569;
+}
+.booking-view-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.booking-view-action:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+.customer-bookings-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 210px;
+    padding: 25px;
+    text-align: center;
+}
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 5px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #94a3b8;
+    font-size: 21px;
+}
+.customer-bookings-empty h3 {
+    margin: 0;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 600;
+}
+.customer-bookings-empty p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+/* TABLE FOOTER AND PAGINATION */
+.customer-bookings-table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 20px;
+}
+.booking-results-count {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+.booking-results-count strong {
+    color: #334155;
+    font-weight: 600;
+}
+.booking-pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.pagination-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.pagination-button:not(.disabled):hover {
+    border-color: #2563eb;
+    color: #2563eb;
+}
+.pagination-button.disabled {
+    background: #f8fafc;
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+.pagination-page-number {
+    color: #64748b;
+    font-size: 12px;
+    white-space: nowrap;
+}
+/* ACCOUNT CONFIRMATION MODAL */
+.account-confirmation-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+.account-confirmation-overlay[hidden] {
+    display: none;
+}
+.account-confirmation-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 30px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+    animation: confirmation-appear 0.2s ease;
+}
+@keyframes confirmation-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.confirmation-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.confirmation-close:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+.confirmation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 19px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 21px;
+}
+.confirmation-icon.activate {
+    background: #dcfce7;
+    color: #16a34a;
+}
+.account-confirmation-modal h2 {
+    margin: 0 0 11px;
+    color: #0f172a;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.account-confirmation-modal > p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+.confirmation-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 27px;
+}
+.confirmation-actions button {
+    min-height: 40px;
+    padding: 0 17px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.confirmation-cancel-button {
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+}
+.confirmation-cancel-button:hover {
+    background: #f8fafc;
+}
+.confirmation-submit-button {
+    border: 1px solid transparent;
+    color: #ffffff;
+}
+.deactivate-confirm-button {
+    border-color: #dc2626;
+    background: #dc2626;
+}
+.deactivate-confirm-button:hover {
+    border-color: #b91c1c;
+    background: #b91c1c;
+}
+.activate-confirm-button {
+    border-color: #16a34a;
+    background: #16a34a;
+}
+.activate-confirm-button:hover {
+    border-color: #15803d;
+    background: #15803d;
+}
+/* RESPONSIVE DESIGN */
+@media (max-width: 1200px) {
+    .customer-booking-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 900px) {
+    .customer-details-main {
+        padding: 25px 20px;
+    }
+    .customer-information-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .customer-details-main {
+        gap: 20px;
+        padding: 20px 15px;
+    }
+    .customer-details-heading {
+        align-items: flex-start;
+    }
+    .customer-details-heading-text h1 {
+        font-size: 22px;
+    }
+    .customer-details-heading-text p {
+        font-size: 13px;
+    }
+    .back-button {
+        width: 100%;
+    }
+    .customer-profile-card {
+        align-items: flex-start;
+        padding: 19px;
+    }
+    .customer-profile-main {
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .customer-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    .customer-name-status {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .customer-name-status h2 {
+        font-size: 16px;
+    }
+    .customer-profile-action {
+        width: 100%;
+    }
+    .account-action-button {
+        width: 100%;
+    }
+    .customer-information-card,
+    .customer-booking-history {
+        padding: 19px;
+    }
+    .customer-information-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+    .customer-booking-stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+    .customer-stat-card {
+        padding: 17px;
+    }
+    .customer-bookings-table-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .booking-pagination {
+        width: 100%;
+        justify-content: space-between;
+        gap: 7px;
+    }
+    .pagination-button {
+        padding: 0 9px;
+    }
+    .pagination-page-number {
+        font-size: 11px;
+    }
+    .account-confirmation-modal {
+        padding: 25px 20px;
+    }
+    .account-confirmation-modal h2 {
+        font-size: 17px;
+    }
+    .confirmation-actions {
+        flex-direction: column-reverse;
+    }
+    .confirmation-actions button {
+        width: 100%;
+    }
+}
+@media (max-width: 380px) {
+    .customer-profile-main {
+        flex-direction: column;
+    }
+    .breadcrumb {
+        gap: 7px;
+        font-size: 11px;
+    }
+    .customer-stat-card {
+        gap: 11px;
+    }
+}
