@@ -234,6 +234,10 @@ $lastRecord = min($offset + $perPage, $totalCustomers);
             <a href="manage-cars.php" class="sidebar-link"><i class="fa-solid fa-car"></i><span>Manage Cars</span></a>
             <a href="manage-bookings.php" class="sidebar-link"><i class="fa-solid fa-calendar-check"></i><span>Manage Bookings</span></a>
             <a href="manage-customers.php" class="sidebar-link active"><i class="fa-solid fa-users"></i><span>Manage Customers</span></a>
+            <a href="messages.php" class="sidebar-link">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Messages</span>
+                </a>
             <a href="profile.php" class="sidebar-link"><i class="fa-regular fa-user"></i><span>My Profile</span></a>
         </nav>
         <div class="sidebar-bottom">

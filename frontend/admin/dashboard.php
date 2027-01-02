@@ -307,6 +307,10 @@ $adminName = $admin['full_name'];
                     <i class="fa-solid fa-users"></i>
                     <span>Manage Customers</span>
                 </a>
+                <a href="messages.php" class="sidebar-link">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Messages</span>
+                </a>
 
                 <a href="profile.php" class="sidebar-link">
                     <i class="fa-regular fa-user"></i>
@@ -820,7 +824,7 @@ $adminName = $admin['full_name'];
                                             <td>
 
                                                 <a
-                                                    href="manage-bookings.php?booking_id=<?php echo (int) $booking['booking_id']; ?>"
+                                                    href="view-booking.php?booking_id=<?php echo (int) $booking['booking_id']; ?>"
                                                     class="booking-action-link"
                                                 >
 

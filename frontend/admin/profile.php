@@ -200,6 +200,10 @@ $adminName = $admin['full_name'];
                     <i class="fa-solid fa-users"></i>
                     <span>Manage Customers</span>
                 </a>
+                <a href="messages.php" class="sidebar-link">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Messages</span>
+                </a>
                 <a href="profile.php" class="sidebar-link active">
                     <i class="fa-regular fa-user"></i>
                     <span>My Profile</span>

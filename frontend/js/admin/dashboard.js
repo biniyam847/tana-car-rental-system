@@ -107,3 +107,57 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
+// Delete Vehicle Confirmation Modal
+const deleteModal = document.getElementById("delete-modal-overlay");
+const deleteCarForm = document.getElementById("delete-car-form");
+const deleteCarId = document.getElementById("delete-car-id");
+const deleteCarName = document.getElementById("delete-car-name");
+
+const closeDeleteModal = document.getElementById("delete-modal-close");
+const cancelDeleteButton = document.getElementById("delete-cancel-button");
+
+const deleteButtons = document.querySelectorAll("[data-delete-car]");
+
+function openDeleteModal(carId, carName) {
+    deleteCarId.value = carId;
+    deleteCarName.textContent = carName;
+
+    deleteModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeDeleteConfirmation() {
+    deleteModal.classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+deleteButtons.forEach(button => {
+    button.addEventListener("click", function () {
+        const carId = this.dataset.carId;
+        const carName = this.dataset.carName;
+
+        openDeleteModal(carId, carName);
+
+        const dropdown = this.closest(".car-actions-dropdown");
+
+        if (dropdown) {
+            dropdown.removeAttribute("open");
+        }
+    });
+});
+
+closeDeleteModal.addEventListener("click", closeDeleteConfirmation);
+cancelDeleteButton.addEventListener("click", closeDeleteConfirmation);
+
+deleteModal.addEventListener("click", function (event) {
+    if (event.target === deleteModal) {
+        closeDeleteConfirmation();
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && deleteModal.classList.contains("active")) {
+        closeDeleteConfirmation();
+    }
+});
