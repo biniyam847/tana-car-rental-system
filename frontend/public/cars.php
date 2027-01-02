@@ -283,7 +283,7 @@ $search = trim($_GET['search'] ?? '');
 $category = $_GET['category'] ?? 'all';
 $transmission = $_GET['transmission'] ?? 'all';
 $fuel = $_GET['fuel'] ?? 'all';
-$availability = $_GET['availability'] ?? 'all';
+$availability = strtolower(trim($_GET['availability'] ?? 'all'));
 $minPrice = $_GET['min_price'] ?? '';
 $maxPrice = $_GET['max_price'] ?? '';
 $sort = $_GET['sort'] ?? 'default';
@@ -547,15 +547,26 @@ function buildPageUrl($page) {
 
         </nav>
 
-  <div class="header-actions">
+<div class="header-actions">
 
-    <a href="login.php" class="btn btn-ghost">
-        Login
-    </a>
+    <?php if ($isCustomerLoggedIn): ?>
 
-    <a href="signup.php" class="btn btn-primary">
-        Sign Up
-    </a>
+        <a href="../customer/dashboard.php" class="btn btn-primary">
+            <i class="fa-solid fa-gauge-high"></i>
+            Dashboard
+        </a>
+
+    <?php else: ?>
+
+        <a href="login.php" class="btn btn-ghost">
+            Login
+        </a>
+
+        <a href="signup.php" class="btn btn-primary">
+            Sign Up
+        </a>
+
+    <?php endif; ?>
 
 </div>
 
@@ -801,17 +812,25 @@ function buildPageUrl($page) {
                                     name="availability"
                                     class="filter-select">
 
-                                <option value="all">All</option>
-
-                                <option value="Available"
-                                    <?php echo selectedOption($availability, 'Available'); ?>>
-                                    Available
+                                <option value="all"
+                            <?php echo selectedOption($availability, 'all'); ?>>
+                            All
                                 </option>
 
-                                <option value="Unavailable"
-                                    <?php echo selectedOption($availability, 'Unavailable'); ?>>
-                                    Unavailable
-                                </option>
+                        <option value="available"
+                            <?php echo selectedOption($availability, 'available'); ?>>
+                            Available
+                        </option>
+
+                        <option value="rented"
+                            <?php echo selectedOption($availability, 'rented'); ?>>
+                            Rented
+                        </option>
+
+                        <option value="maintenance"
+                            <?php echo selectedOption($availability, 'maintenance'); ?>>
+                            Maintenance
+                        </option>
 
                             </select>
 
@@ -943,17 +962,21 @@ function buildPageUrl($page) {
 
                         $imagePath = '../' . ltrim($car['image'], '/');
 
-                        $isAvailable = (
-                            strtolower(trim($car['availability_status'])) === 'available'
-                        );
+                       $carStatus = strtolower(trim($car['availability_status']));
 
-                        $badgeClass = $isAvailable
-                            ? 'badge-available'
-                            : 'badge-unavailable';
-
-                        $badgeText = $isAvailable
-                            ? 'Available'
-                            : 'Unavailable';
+                        if ($carStatus === 'available') {
+                            $badgeClass = 'badge-available';
+                            $badgeText = 'Available';
+                        } elseif ($carStatus === 'rented') {
+                            $badgeClass = 'badge-unavailable';
+                            $badgeText = 'Rented';
+                        } elseif ($carStatus === 'maintenance') {
+                            $badgeClass = 'badge-unavailable';
+                            $badgeText = 'Maintenance';
+                        } else {
+                            $badgeClass = 'badge-unavailable';
+                            $badgeText = 'Unavailable';
+                        }
 
                         $isSaved = in_array(
                             (int)$car['car_id'],

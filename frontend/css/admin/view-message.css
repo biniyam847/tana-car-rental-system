@@ -1,0 +1,433 @@
+
+/* =========================================
+   View Customer Message Page
+========================================= */
+
+.view-message-main {
+    grid-template-columns: 1fr;
+    align-content: start;
+}
+
+/* Page Heading */
+.view-message-heading {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.view-message-heading h1 {
+    margin-bottom: 7px;
+    color: #111827;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.view-message-heading p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Back Button */
+.back-to-messages-button {
+    min-height: 39px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.back-to-messages-button:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+/* Main Details Card */
+.message-details-card {
+    grid-column: 1 / -1;
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
+}
+
+/* Message Header */
+.message-details-header {
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.message-details-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.message-details-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #eff6ff;
+    border-radius: 8px;
+    color: #2563eb;
+    font-size: 17px;
+}
+
+.message-details-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.message-details-title h2 {
+    color: #172033;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Status */
+.message-status {
+    display: inline-block;
+    padding: 6px 11px;
+    flex-shrink: 0;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-new {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.status-read {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-replied {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Message Metadata */
+.message-metadata {
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.message-metadata-item {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.message-metadata-item > i {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    color: #2563eb;
+    font-size: 13px;
+}
+
+.message-metadata-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.message-metadata-item span {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.message-metadata-item strong {
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Sender Information */
+.message-sender-section,
+.message-content-section {
+    padding: 23px 22px;
+}
+
+.message-sender-section {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.message-details-section-title {
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #172033;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.message-details-section-title i {
+    color: #2563eb;
+    font-size: 14px;
+}
+
+/* Sender Information Layout */
+.message-sender-information {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.message-sender-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.message-sender-large-avatar {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #eff6ff;
+    border-radius: 50%;
+    color: #2563eb;
+    font-size: 16px;
+}
+
+.message-sender-profile div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.message-sender-profile strong {
+    color: #172033;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.message-sender-profile div span {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.message-sender-email {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.message-sender-email > span {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.message-sender-email a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.message-sender-email a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* Full Message */
+.message-content-section {
+    min-width: 0;
+}
+
+.message-content {
+    min-height: 150px;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+/* Message Actions */
+.message-details-actions {
+    padding: 17px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.message-back-button,
+.message-reply-button {
+    min-height: 39px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.message-back-button {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.message-back-button:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.message-reply-button {
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    color: #ffffff;
+}
+
+.message-reply-button:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .message-metadata {
+        gap: 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .view-message-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .view-message-heading h1 {
+        font-size: 21px;
+    }
+
+    .view-message-heading p {
+        font-size: 11px;
+    }
+
+    .message-details-header {
+        padding: 16px;
+        align-items: flex-start;
+    }
+
+    .message-details-title {
+        gap: 9px;
+    }
+
+    .message-details-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .message-details-title h2 {
+        font-size: 13px;
+    }
+
+    .message-metadata {
+        padding: 15px;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .message-sender-section,
+    .message-content-section {
+        padding: 18px 15px;
+    }
+
+    .message-sender-information {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .message-content {
+        padding: 14px;
+        font-size: 11px;
+    }
+
+    .message-details-actions {
+        padding: 14px 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .message-details-header {
+        flex-direction: column;
+    }
+
+    .message-details-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .message-back-button,
+    .message-reply-button {
+        width: 100%;
+    }
+}
