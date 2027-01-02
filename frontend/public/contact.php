@@ -136,39 +136,10 @@ function escape($value) {
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body id="top">
-
-<header class="site-header">
-    <div class="container header-inner">
-        <a href="index.php">
-            <img src="../images/logo/logo (2).png" alt="logo" class="brand-logo">
-        </a>
-        <nav class="main-nav">
-            <a href="index.php" class="nav-link">Home</a>
-            <a href="cars.php" class="nav-link">Our Cars</a>
-            <a href="about.php" class="nav-link">About Us</a>
-            <a href="contact.php" class="nav-link active">Contact</a>
-        </nav>
-        <div class="header-actions">
-            <a href="login.php" class="btn btn-ghost">Login</a>
-            <a href="signup.php" class="btn btn-primary">Sign Up</a>
-        </div>
-        <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-    </div>
-    <div id="mobile-nav" class="mobile-nav">
-        <nav class="mobile-nav-links">
-            <a href="index.php" class="nav-link">Home</a>
-            <a href="cars.php" class="nav-link">Our Cars</a>
-            <a href="about.php" class="nav-link">About Us</a>
-            <a href="contact.php" class="nav-link active">Contact</a>
-        </nav>
-        <div class="mobile-nav-actions">
-            <a href="login.php" class="btn btn-ghost">Login</a>
-            <a href="signup.php" class="btn btn-primary">Sign Up</a>
-        </div>
-    </div>
-</header>
+    <?php
+$activePage = 'contact';
+include __DIR__ . '/includes/header.php';
+?>
 
 <main>
     <section class="page-hero">
@@ -322,18 +293,6 @@ function escape($value) {
                             <div class="contact-info-text">
                                 <span class="info-label">Office Location</span>
                                 <p class="info-value">Bahir Dar, Ethiopia</p>
-                            </div>
-                        </div>
-
-                        <div class="contact-info-item">
-                            <div class="contact-info-icon">
-                                <i class="fa-solid fa-clock"></i>
-                            </div>
-                            <div class="contact-info-text">
-                                <span class="info-label">Working Hours</span>
-                                <p class="info-hours">
-                                    Monday to Saturday, 8:00 AM to 6:00 PM
-                                </p>
                             </div>
                         </div>
                     </div>

@@ -351,43 +351,10 @@ if ($should_calculate) {
 
 <body id="top">
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="index.php">
-                <img src="../images/logo/logo (2).png" alt="TanaCarRental logo" class="brand-logo">
-            </a>
-
-            <nav class="main-nav">
-                <a href="index.php" class="nav-link">Home</a>
-                <a href="cars.php" class="nav-link active">Our Cars</a>
-                <a href="about.php" class="nav-link">About Us</a>
-                <a href="contact.php" class="nav-link">Contact</a>
-            </nav>
-
-            <div class="header-actions">
-                <a href="login.php" class="btn btn-ghost">Login</a>
-                <a href="signup.php" class="btn btn-primary">Sign Up</a>
-            </div>
-
-            <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </div>
-
-        <div id="mobile-nav" class="mobile-nav">
-            <nav class="mobile-nav-links">
-                <a href="index.php" class="nav-link">Home</a>
-                <a href="cars.php" class="nav-link active">Our Cars</a>
-                <a href="about.php" class="nav-link">About Us</a>
-                <a href="contact.php" class="nav-link">Contact</a>
-            </nav>
-
-            <div class="mobile-nav-actions">
-                <a href="login.php" class="btn btn-ghost">Login</a>
-                <a href="signup.php" class="btn btn-primary">Sign Up</a>
-            </div>
-        </div>
-    </header>
+<?php
+$activePage = 'cars';
+include __DIR__ . '/includes/header.php';
+?>
 
     <main class="booking-main">
 
