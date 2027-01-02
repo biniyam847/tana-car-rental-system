@@ -1,7 +1,5 @@
 
-/* ========================================
-   GLOBAL STYLES
-======================================== */
+/* GLOBAL STYLES */
 * {
     margin: 0;
     padding: 0;
@@ -23,9 +21,7 @@ button {
     font-family: inherit;
     cursor: pointer;
 }
-/* ========================================
-   CUSTOMER DASHBOARD LAYOUT
-======================================== */
+/* CUSTOMER DASHBOARD LAYOUT */
 .dashboard-layout {
     display: flex;
     min-height: 100vh;
@@ -36,9 +32,7 @@ button {
     flex-direction: column;
     min-width: 0;
 }
-/* ========================================
-   CUSTOMER SIDEBAR
-======================================== */
+/* CUSTOMER SIDEBAR */
 .dashboard-sidebar {
     position: sticky;
     top: 0;
@@ -111,15 +105,11 @@ button {
     background-color: #fef2f2;
     color: #dc2626;
 }
-/* ========================================
-   SIDEBAR OVERLAY
-======================================== */
+/* SIDEBAR OVERLAY */
 .sidebar-overlay {
     display: none;
 }
-/* ========================================
-   CUSTOMER HEADER
-======================================== */
+/* CUSTOMER HEADER */
 .dashboard-header {
     position: sticky;
     top: 0;
@@ -212,9 +202,7 @@ button {
 .profile-menu a:hover i {
     color: #2563eb;
 }
-/* ========================================
-   SIDEBAR TOGGLE BUTTON
-======================================== */
+/* SIDEBAR TOGGLE BUTTON */
 .sidebar-toggle {
     display: none;
     align-items: center;
@@ -224,9 +212,7 @@ button {
     color: #334155;
     font-size: 21px;
 }
-/* ========================================
-   CUSTOMER FOOTER
-======================================== */
+/* CUSTOMER FOOTER */
 .dashboard-footer {
     margin-top: auto;
     padding: 20px 35px;
@@ -238,9 +224,7 @@ button {
     color: #94a3b8;
     font-size: 12px;
 }
-/* ========================================
-   TABLET AND MOBILE RESPONSIVE DESIGN
-======================================== */
+/* TABLET AND MOBILE RESPONSIVE DESIGN */
 @media (max-width: 768px) {
     .dashboard-sidebar {
         position: fixed;
@@ -290,9 +274,7 @@ button {
         padding: 18px 20px;
     }
 }
-/* ========================================
-   SMALL MOBILE RESPONSIVE DESIGN
-======================================== */
+/* SMALL MOBILE RESPONSIVE DESIGN */
 @media (max-width: 480px) {
     .profile-button span {
         display: none;

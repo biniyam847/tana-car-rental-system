@@ -70,9 +70,7 @@ function getCount($conn, $sql)
     return (int) ($row['total'] ?? 0);
 }
 
-// -----------------------------------------
 // 1. Dashboard summary statistics
-// -----------------------------------------
 
 // Total registered cars.
 $totalCars = getCount(
@@ -102,9 +100,7 @@ $pendingBookings = getCount(
      WHERE booking_status = 'pending'"
 );
 
-// -----------------------------------------
 // 2. Vehicle availability statistics
-// -----------------------------------------
 
 $availabilitySql = "
     SELECT
@@ -148,9 +144,7 @@ $availableCars = (int) ($availability['available_cars'] ?? 0);
 $rentedCars = (int) ($availability['rented_cars'] ?? 0);
 $maintenanceCars = (int) ($availability['maintenance_cars'] ?? 0);
 
-// -----------------------------------------
 // 3. Retrieve recent bookings
-// -----------------------------------------
 
 $recentBookingsSql = "
     SELECT
@@ -193,9 +187,7 @@ while ($booking = $recentBookingsResult->fetch_assoc()) {
     $recentBookings[] = $booking;
 }
 
-// -----------------------------------------
 // 4. Format booking status
-// -----------------------------------------
 
 function bookingStatusClass($status)
 {
@@ -212,9 +204,7 @@ function bookingStatusClass($status)
         : "pending";
 }
 
-// -----------------------------------------
 // 5. Format booking dates
-// -----------------------------------------
 
 function formatDate($date)
 {
@@ -237,7 +227,7 @@ $adminName = $admin['full_name'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Admin Dashboard | TanaCarRental</title>
+    <title>tanaCarRental</title>
 
     <!-- Google Fonts -->
     <link

@@ -309,9 +309,7 @@
 }
 
 
-/* =========================================
-   8. AVAILABLE CARS GRID
-========================================= */
+/* 8. AVAILABLE CARS GRID */
 
 .dashboard-cars-grid {
     display: grid;
@@ -526,9 +524,7 @@
 }
 
 
-/* =========================================
-   11. SMALL MOBILE RESPONSIVE DESIGN
-========================================= */
+/* 11. SMALL MOBILE RESPONSIVE DESIGN */
 
 @media (max-width: 480px) {
 

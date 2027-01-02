@@ -4,9 +4,7 @@ session_start();
 
 require_once __DIR__ . "/../../config/database.php";
 
-// -----------------------------------------
 // 1. Verify administrator session
-// -----------------------------------------
 
 if (
     !isset($_SESSION['user_id']) ||
@@ -45,9 +43,7 @@ if (!$admin) {
     exit;
 }
 
-// -----------------------------------------
 // 2. Helper functions
-// -----------------------------------------
 
 function e($value)
 {
@@ -90,9 +86,7 @@ function formatMessageDate($date)
     return date("M d, Y", strtotime($date));
 }
 
-// -----------------------------------------
 // 3. Message statistics
-// -----------------------------------------
 
 $totalMessages = getMessageCount(
     $conn,
@@ -120,9 +114,7 @@ $repliedMessages = getMessageCount(
      WHERE status = 'replied'"
 );
 
-// -----------------------------------------
 // 4. Search and status filters
-// -----------------------------------------
 
 $search = trim($_GET['search'] ?? "");
 $statusFilter = trim($_GET['status'] ?? "");
@@ -136,9 +128,7 @@ if (
     $statusFilter = "";
 }
 
-// -----------------------------------------
 // 5. Build query conditions
-// -----------------------------------------
 
 $whereConditions = [];
 $params = [];
@@ -175,9 +165,7 @@ if (!empty($whereConditions)) {
     $whereSql = "WHERE " . implode(" AND ", $whereConditions);
 }
 
-// -----------------------------------------
 // 6. Pagination
-// -----------------------------------------
 
 $perPage = 10;
 
@@ -219,9 +207,7 @@ $page = min($page, $totalPages);
 
 $offset = ($page - 1) * $perPage;
 
-// -----------------------------------------
 // 7. Retrieve messages
-// -----------------------------------------
 
 $messageSql = "
     SELECT
@@ -297,7 +283,7 @@ $paginationQuery = http_build_query([
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Customer Messages | TanaCarRental</title>
+    <title>tanaCarRental</title>
 
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"

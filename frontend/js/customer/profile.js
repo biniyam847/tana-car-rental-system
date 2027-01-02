@@ -1,23 +1,17 @@
 
-// ========================================
 // SIDEBAR ELEMENTS
-// ========================================
 
 const sidebar = document.getElementById('dashboard-sidebar');
 const sidebarToggle = document.getElementById('sidebar-toggle');
 const sidebarClose = document.getElementById('sidebar-close');
 const sidebarOverlay = document.getElementById('sidebar-overlay');
 
-// ========================================
 // PROFILE DROPDOWN ELEMENTS
-// ========================================
 
 const profileButton = document.getElementById('profile-button');
 const profileMenu = document.getElementById('profile-menu');
 
-// ========================================
 // SIDEBAR FUNCTIONS
-// ========================================
 
 // Open sidebar
 function openSidebar() {
@@ -69,9 +63,7 @@ sidebarLinks.forEach(function (link) {
     });
 });
 
-// ========================================
 // PROFILE DROPDOWN
-// ========================================
 
 if (profileButton && profileMenu) {
 
@@ -99,9 +91,7 @@ if (profileButton && profileMenu) {
     });
 }
 
-// ========================================
 // EDIT PROFILE ELEMENTS
-// ========================================
 
 const editProfileButton = document.getElementById('edit-profile-btn');
 const cancelProfileButton = document.getElementById('cancel-profile-btn');
@@ -121,9 +111,7 @@ const originalProfileValues = {
     phone: phoneInput ? phoneInput.value : ''
 };
 
-// ========================================
 // ENABLE PROFILE EDITING
-// ========================================
 
 function enableProfileEditing() {
 
@@ -146,9 +134,7 @@ function enableProfileEditing() {
     }
 }
 
-// ========================================
 // DISABLE PROFILE EDITING
-// ========================================
 
 function disableProfileEditing() {
 
@@ -167,9 +153,7 @@ function disableProfileEditing() {
     }
 }
 
-// ========================================
 // EDIT PROFILE BUTTON
-// ========================================
 
 if (editProfileButton) {
     editProfileButton.addEventListener('click', function () {
@@ -177,9 +161,7 @@ if (editProfileButton) {
     });
 }
 
-// ========================================
 // CANCEL PROFILE EDITING
-// ========================================
 
 if (cancelProfileButton) {
 
@@ -203,9 +185,7 @@ if (cancelProfileButton) {
     });
 }
 
-// ========================================
 // KEEP FORM OPEN IF PHP VALIDATION FAILS
-// ========================================
 
 if (profileForm) {
 
@@ -219,9 +199,7 @@ if (profileForm) {
     }
 }
 
-// ========================================
 // PASSWORD VISIBILITY
-// ========================================
 
 const passwordToggleButtons = document.querySelectorAll('.toggle-password-btn');
 
@@ -259,9 +237,7 @@ passwordToggleButtons.forEach(function (button) {
     });
 });
 
-// ========================================
 // PASSWORD FORM VALIDATION
-// ========================================
 
 const passwordForm = document.getElementById('password-form');
 
@@ -295,9 +271,7 @@ if (passwordForm && newPasswordInput && confirmPasswordInput) {
     });
 }
 
-// ========================================
 // CLOSE MENUS WITH ESCAPE KEY
-// ========================================
 
 document.addEventListener('keydown', function (event) {
 
@@ -311,9 +285,7 @@ document.addEventListener('keydown', function (event) {
     }
 });
 
-// ========================================
 // CLOSE SIDEBAR WHEN RESIZING TO DESKTOP
-// ========================================
 
 window.addEventListener('resize', function () {
 

@@ -1,8 +1,5 @@
 
-/* =========================================
-   ADD NEW CAR PAGE
-   TanaCarRental Admin Dashboard
-========================================= */
+/* ADD NEW CAR PAGE: TanaCarRental Admin Dashboard */
 
 /* Main layout */
 
@@ -15,9 +12,7 @@
     min-width: 0;
 }
 
-/* =========================================
-   BREADCRUMB
-========================================= */
+/* BREADCRUMB */
 
 .add-car-breadcrumb {
     display: flex;
@@ -49,9 +44,7 @@
     font-weight: 600;
 }
 
-/* =========================================
-   PAGE HEADING
-========================================= */
+/* PAGE HEADING */
 
 .add-car-heading {
     display: flex;
@@ -76,9 +69,7 @@
     line-height: 1.6;
 }
 
-/* =========================================
-   ERROR MESSAGE
-========================================= */
+/* ERROR MESSAGE */
 
 .add-car-error-message {
     display: flex;
@@ -114,9 +105,7 @@
     line-height: 1.5;
 }
 
-/* =========================================
-   FORM SECTIONS
-========================================= */
+/* FORM SECTIONS */
 
 #add-car-form {
     display: flex;
@@ -172,9 +161,7 @@
     line-height: 1.5;
 }
 
-/* =========================================
-   FORM GRID
-========================================= */
+/* FORM GRID */
 
 .add-car-form-grid {
     display: grid;
@@ -250,9 +237,7 @@
     border-color: #b8c3d2;
 }
 
-/* =========================================
-   VEHICLE IMAGE UPLOAD
-========================================= */
+/* VEHICLE IMAGE UPLOAD */
 
 .car-image-upload-area {
     min-height: 230px;
@@ -372,9 +357,7 @@
     background: #fee2e2;
 }
 
-/* =========================================
-   FORM ACTION BUTTONS
-========================================= */
+/* FORM ACTION BUTTONS */
 
 .add-car-form-actions {
     display: flex;
@@ -429,9 +412,7 @@
     transform: translateY(1px);
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 900px) {
 

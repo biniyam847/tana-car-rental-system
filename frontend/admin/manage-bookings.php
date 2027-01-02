@@ -3,9 +3,7 @@
 session_start();
 require_once __DIR__ . "/../../config/database.php";
 
-/* =====================================
-   ADMIN AUTHENTICATION
-===================================== */
+/* ADMIN AUTHENTICATION */
 
 if (!isset($_SESSION["user_id"])) {
     header("Location: ../public/login.php");
@@ -51,9 +49,7 @@ if (!$admin) {
 
 $adminName = $admin["full_name"];
 
-/* =====================================
-   HELPER FUNCTIONS
-===================================== */
+/* HELPER FUNCTIONS */
 
 function e($value)
 {
@@ -85,9 +81,7 @@ function paginationUrl($page, $params)
     return "?" . http_build_query($params);
 }
 
-/* =====================================
-   BOOKING STATISTICS
-===================================== */
+/* BOOKING STATISTICS */
 
 $statsQuery = "
     SELECT
@@ -121,9 +115,7 @@ if (!$statsResult) {
 
 $bookingStats = $statsResult->fetch_assoc();
 
-/* =====================================
-   GET CARS FOR FILTER DROPDOWN
-===================================== */
+/* GET CARS FOR FILTER DROPDOWN */
 
 $carsQuery = "
     SELECT car_id, brand, model
@@ -140,9 +132,7 @@ if (!$carsResult) {
 
 $availableCars = $carsResult->fetch_all(MYSQLI_ASSOC);
 
-/* =====================================
-   SEARCH AND FILTER INPUTS
-===================================== */
+/* SEARCH AND FILTER INPUTS */
 
 $search = trim($_GET["search"] ?? "");
 
@@ -187,9 +177,7 @@ if ($pickupDate !== "") {
     }
 }
 
-/* =====================================
-   BUILD DYNAMIC SQL CONDITIONS
-===================================== */
+/* BUILD DYNAMIC SQL CONDITIONS */
 
 $conditions = [];
 $params = [];
@@ -236,9 +224,7 @@ $whereClause = $conditions
     ? "WHERE " . implode(" AND ", $conditions)
     : "";
 
-/* =====================================
-   COUNT MATCHING BOOKINGS
-===================================== */
+/* COUNT MATCHING BOOKINGS */
 
 $countQuery = "
     SELECT COUNT(*) AS total
@@ -275,9 +261,7 @@ $totalMatchingBookings = (int) $countResult->fetch_assoc()["total"];
 
 $countStatement->close();
 
-/* =====================================
-   PAGINATION
-===================================== */
+/* PAGINATION */
 
 $bookingsPerPage = 7;
 
@@ -295,9 +279,7 @@ $currentPage = min($currentPage, $totalPages);
 
 $offset = ($currentPage - 1) * $bookingsPerPage;
 
-/* =====================================
-   RETRIEVE BOOKING RECORDS
-===================================== */
+/* RETRIEVE BOOKING RECORDS */
 
 $bookingsQuery = "
     SELECT
@@ -361,9 +343,7 @@ $bookings = $bookingsResult->fetch_all(MYSQLI_ASSOC);
 
 $bookingsStatement->close();
 
-/* =====================================
-   PAGINATION INFORMATION
-===================================== */
+/* PAGINATION INFORMATION */
 
 $firstItem = $totalMatchingBookings > 0
     ? $offset + 1
@@ -406,7 +386,7 @@ if ($pickupDate !== "") {
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Manage Bookings | TanaCarRental</title>
+    <title>tanaCarRental</title>
 
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"

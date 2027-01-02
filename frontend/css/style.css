@@ -757,9 +757,7 @@ select {
 .car-card.hidden {
   display: none;
 }
-/* =========================================
-   WISHLIST HEART
-========================================= */
+/* WISHLIST HEART */
 
 .wishlist-btn {
     transition: color 0.2s ease, transform 0.2s ease;

@@ -4,9 +4,7 @@ session_start();
 
 require_once __DIR__ . "/../../config/database.php";
 
-// -----------------------------------------
 // 1. Verify administrator session
-// -----------------------------------------
 
 if (
     !isset($_SESSION['user_id']) ||
@@ -45,9 +43,7 @@ if (!$admin) {
     exit;
 }
 
-// -----------------------------------------
 // 2. Helper functions
-// -----------------------------------------
 
 function e($value)
 {
@@ -93,9 +89,7 @@ function formatMessageTime($date)
         : "Not available";
 }
 
-// -----------------------------------------
 // 3. Validate message ID
-// -----------------------------------------
 
 $messageId = filter_input(
     INPUT_GET,
@@ -108,9 +102,7 @@ if (!$messageId || $messageId < 1) {
     exit;
 }
 
-// -----------------------------------------
 // 4. Automatically mark new message as read
-// -----------------------------------------
 
 $updateStmt = $conn->prepare(
     "UPDATE contact_messages
@@ -127,9 +119,7 @@ $updateStmt->bind_param("i", $messageId);
 $updateStmt->execute();
 $updateStmt->close();
 
-// -----------------------------------------
 // 5. Retrieve selected message
-// -----------------------------------------
 
 $messageStmt = $conn->prepare(
     "SELECT
@@ -163,9 +153,7 @@ if (!$message) {
     exit;
 }
 
-// -----------------------------------------
 // 6. Prepare message information
-// -----------------------------------------
 
 $status = messageStatusClass($message['status']);
 
@@ -188,7 +176,7 @@ $messageTime = formatMessageTime($message['created_at']);
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>View Message | TanaCarRental</title>
+    <title>tanaCarRental</title>
 
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"

@@ -1,7 +1,5 @@
 
-/* =====================================
-   MANAGE CUSTOMERS PAGE
-===================================== */
+/* MANAGE CUSTOMERS PAGE */
 
 .manage-customers-main {
     display: grid;
@@ -17,9 +15,7 @@
     min-width: 0;
 }
 
-/* =====================================
-   PAGE HEADING
-===================================== */
+/* PAGE HEADING */
 
 .customers-page-heading h1 {
     margin: 0 0 7px;
@@ -36,9 +32,7 @@
     line-height: 1.6;
 }
 
-/* =====================================
-   ALERT MESSAGES
-===================================== */
+/* ALERT MESSAGES */
 
 .customer-alert {
     display: flex;
@@ -68,9 +62,7 @@
     color: #b42332;
 }
 
-/* =====================================
-   CUSTOMER STATISTICS
-===================================== */
+/* CUSTOMER STATISTICS */
 
 .customer-statistics {
     display: grid;
@@ -149,9 +141,7 @@
     line-height: 1.5;
 }
 
-/* =====================================
-   SEARCH AND FILTERS
-===================================== */
+/* SEARCH AND FILTERS */
 
 .customer-filter-card {
     padding: 17px;
@@ -244,9 +234,7 @@
     font-size: 12px;
 }
 
-/* =====================================
-   CUSTOMER DIRECTORY
-===================================== */
+/* CUSTOMER DIRECTORY */
 
 .customer-directory-card {
     position: relative;
@@ -283,9 +271,7 @@
     font-weight: 600;
 }
 
-/* =====================================
-   CUSTOMER TABLE
-===================================== */
+/* CUSTOMER TABLE */
 
 .customer-table-wrapper {
     width: 100%;
@@ -373,9 +359,7 @@
     text-align: right;
 }
 
-/* =====================================
-   CUSTOMER STATUS
-===================================== */
+/* CUSTOMER STATUS */
 
 .customer-status-badge {
     display: inline-flex;
@@ -398,9 +382,7 @@
     color: #64748b;
 }
 
-/* =====================================
-   CUSTOMER ACTION MENU
-===================================== */
+/* CUSTOMER ACTION MENU */
 
 .customer-actions-cell {
     text-align: right;
@@ -513,9 +495,7 @@
     color: #116b3c;
 }
 
-/* =====================================
-   EMPTY STATE
-===================================== */
+/* EMPTY STATE */
 
 .customer-empty-state {
     display: flex;
@@ -575,9 +555,7 @@
     background: #f8fafc;
 }
 
-/* =====================================
-   PAGINATION
-===================================== */
+/* PAGINATION */
 
 .customer-pagination {
     display: flex;
@@ -806,9 +784,7 @@
     }
 }
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 1100px) {
     .manage-customers-main {

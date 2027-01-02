@@ -4,9 +4,7 @@ session_start();
 
 require_once __DIR__ . "/../../config/database.php";
 
-/* =========================================
-   ADMIN AUTHENTICATION
-========================================= */
+/* ADMIN AUTHENTICATION */
 
 if (!isset($_SESSION["user_id"]) || ($_SESSION["role"] ?? "") !== "admin") {
     header("Location: ../public/login.php");
@@ -45,26 +43,20 @@ if (!$admin) {
 
 $adminName = $admin["full_name"];
 
-/* =========================================
-   HELPER FUNCTION
-========================================= */
+/* HELPER FUNCTION */
 
 function e($value)
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, "UTF-8");
 }
 
-/* =========================================
-   CSRF TOKEN
-========================================= */
+/* CSRF TOKEN */
 
 if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
 
-/* =========================================
-   GET CAR ID
-========================================= */
+/* GET CAR ID */
 
 $carId = filter_var(
     $_GET["id"] ?? $_POST["car_id"] ?? "",
@@ -76,9 +68,7 @@ if ($carId === false || $carId === null || $carId < 1) {
     exit;
 }
 
-/* =========================================
-   LOAD SELECTED CAR
-========================================= */
+/* LOAD SELECTED CAR */
 
 $carQuery = $conn->prepare("
     SELECT
@@ -116,9 +106,7 @@ if (!$car) {
     exit;
 }
 
-/* =========================================
-   LOAD CATEGORIES
-========================================= */
+/* LOAD CATEGORIES */
 
 $categoryQuery = $conn->query("
     SELECT category_id, category_name
@@ -133,9 +121,7 @@ if (!$categoryQuery) {
 
 $categories = $categoryQuery->fetch_all(MYSQLI_ASSOC);
 
-/* =========================================
-   FORM DATA
-========================================= */
+/* FORM DATA */
 
 $errors = [];
 
@@ -155,9 +141,7 @@ $formData = [
 
 $currentImage = $car["image"];
 
-/* =========================================
-   FORM SUBMISSION
-========================================= */
+/* FORM SUBMISSION */
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
@@ -260,10 +244,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Please select a valid vehicle status.";
     }
 
-    /* =========================================
-       CHECK DUPLICATE PLATE NUMBER
-       EXCLUDE CURRENT CAR
-    ========================================= */
+    /* CHECK DUPLICATE PLATE NUMBER (EXCLUDE CURRENT CAR) */
 
     if ($formData["plate_number"] !== "") {
 
@@ -298,9 +279,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
-    /* =========================================
-       IMAGE UPLOAD
-    ========================================= */
+    /* IMAGE UPLOAD */
 
     $imagePath = $currentImage;
     $uploadedImagePath = null;
@@ -394,9 +373,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
-    /* =========================================
-       UPDATE VEHICLE
-    ========================================= */
+    /* UPDATE VEHICLE */
 
     if (empty($errors)) {
 
@@ -530,9 +507,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-/* =========================================
-   IMAGE DISPLAY PATH
-========================================= */
+/* IMAGE DISPLAY PATH */
 
 $currentImageUrl = !empty($currentImage)
     ? "../" . ltrim($currentImage, "/")
@@ -547,7 +522,7 @@ $currentImageUrl = !empty($currentImage)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Edit Car | TanaCarRental</title>
+    <title>tanaCarRental</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 

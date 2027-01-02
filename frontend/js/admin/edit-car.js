@@ -73,9 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    /* =========================================
-       DISPLAY IMAGE PREVIEW
-    ========================================= */
+    /* DISPLAY IMAGE PREVIEW */
 
     function displayNewImage(file) {
 

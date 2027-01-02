@@ -1,8 +1,5 @@
 
-/* =========================================
-   EDIT CAR PAGE
-   TanaCarRental Admin Dashboard
-========================================= */
+/* EDIT CAR PAGE: TanaCarRental Admin Dashboard */
 
 /* PAGE LAYOUT */
 
@@ -22,9 +19,7 @@
     width: 100%;
 }
 
-/* =========================================
-   BREADCRUMB
-========================================= */
+/* BREADCRUMB */
 
 .edit-car-breadcrumb {
     display: flex;
@@ -56,9 +51,7 @@
     font-weight: 600;
 }
 
-/* =========================================
-   PAGE HEADING
-========================================= */
+/* PAGE HEADING */
 
 .edit-car-heading {
     display: flex;
@@ -112,9 +105,7 @@
     font-size: 12px;
 }
 
-/* =========================================
-   VALIDATION ERROR MESSAGE
-========================================= */
+/* VALIDATION ERROR MESSAGE */
 
 .edit-car-error-message {
     display: flex;
@@ -153,9 +144,7 @@
     line-height: 1.5;
 }
 
-/* =========================================
-   FORM SECTIONS
-========================================= */
+/* FORM SECTIONS */
 
 .edit-car-section {
     width: 100%;
@@ -203,9 +192,7 @@
     line-height: 1.6;
 }
 
-/* =========================================
-   FORM GRID
-========================================= */
+/* FORM GRID */
 
 .edit-car-form-grid {
     display: grid;
@@ -279,9 +266,7 @@
     line-height: 1.6;
 }
 
-/* =========================================
-   CURRENT VEHICLE IMAGE
-========================================= */
+/* CURRENT VEHICLE IMAGE */
 
 .current-car-image {
     display: flex;
@@ -363,9 +348,7 @@
     background: #fee2e2;
 }
 
-/* =========================================
-   IMAGE UPLOAD AREA
-========================================= */
+/* IMAGE UPLOAD AREA */
 
 .edit-car-image-upload-area {
     display: flex;
@@ -451,9 +434,7 @@
     font-size: 11px;
 }
 
-/* =========================================
-   NEW IMAGE PREVIEW
-========================================= */
+/* NEW IMAGE PREVIEW */
 
 .edit-car-new-image-preview {
     display: flex;
@@ -494,9 +475,7 @@
     font-weight: 600;
 }
 
-/* =========================================
-   FORM ACTION BUTTONS
-========================================= */
+/* FORM ACTION BUTTONS */
 
 .edit-car-form-actions {
     display: flex;
@@ -552,9 +531,7 @@
     font-size: 13px;
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* RESPONSIVE DESIGN */
 
 /* TABLETS */
 
