@@ -95,7 +95,7 @@ Update the database credentials according to your local MySQL configuration.
 Open your browser and visit:
 
 
-http://localhost/TANA-CAR-RENTAL/frontend/public/
+http://localhost/TANA-CAR-RENTAL/application/public/
 
 
  Security
